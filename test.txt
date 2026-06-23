@@ -1,0 +1,4170 @@
+
+
+
+
+
+ЧАСТЬ III
+ПРОГРАММИРОВАНИЕ: 
+УЧЕБНЫЙ ПРОЕКТ  НА VUE3
+УЧЕБНОЕ ПОСОБИЕ
+
+
+
+
+
+
+
+УДК 004.41:378.2
+ББК: 32.97
+         С 28
+
+
+Учебное пособие содержит программу государственного экзамена, а также методические рекомендации по подготовке и защите выпускных квалификационных работ квалификационных уровней бакалавр и магистр [направление подготовки 09.03.03 «Прикладная информатика», профиль «Прикладная информатика в информационной сфере» и направление подготовки 09.04.03 «Прикладная информатика», магистерская программа «Прикладная информатика в информационной сфере»].
+Учебное пособие включает в себя порядок организации, процедуру проведения, программу (государственного экзамена) и требования к оформлению (ВКР), требования к результатам освоения образовательной программы в рамках соответствующего модуля, фонд оценочных средств и рекомендуемую литературу с разделением на тематические рубрики.
+Учебное пособие адресовано как студентам указанных направлений подготовки, так и для преподавателей, осуществляющих подготовку студентов.
+
+
+						
+ 
+СОДЕРЖАНИЕ
+1. Введение	6
+1.1. Установка стартового проекта	6
+1.2. Чистка стартового проекта	8
+2. Верстка шаблона и навигации	9
+2.1. Создание шаблона  (layout)	9
+2.2. Добавление иконки к кнопке	10
+2.3. Три шага подключения бокового меню  (drawer)	11
+2.4. Верстка меню в дровере	13
+2.5. Создание динамического меню	16
+2.6. Создание компонента HomeView.vue	20
+2.7. Создание  всех страниц	20
+2.8. Подключение экранов к роутеру	21
+3. Верстка страницы логина (Login Page)	26
+3.1. Верстка формы	26
+3.2. Добавление переменных для полей ввода	28
+3.3. Валидация полей ввода	30
+3.4. Submit  формы	36
+4. Верстка страницы регистрации (Registration Page)	40
+4.1. Верстка формы	40
+4.2. Добавление поля Confirm Password	40
+4.3. lazy-validation	43
+5. Верстка главной страницы (Home Page)	44
+5.1. Добавление ссылки на главную страницу	44
+5.2. Раздедение главного экрана на две области - Carousel и Grid	44
+5.3. Подготовка данных для главного экрана	46
+5.4. Подключение данных к карусели	48
+5.5. Подключение данных к grid	49
+6.1. Верстка списка заказов	54
+6.2. Подготовка и подключение данных для экрана заказов	56
+6.3. Обработка клика на checkbox	57
+7. Верстка страницы создания объявления (NewAd Page)	58
+7.1. Верстка формы	58
+<v-row>	60
+7.2. Объявление переменных и метода	61
+8. Верстка страницы списка объявлений пользователя (AdList Page)	62
+8.1. Верстка  списка	62
+8.2. Подключение данных к списку	64
+9. Верстка страницы детального просмотра объявления	67
+9.1. Верстка  детального просмотра	67
+9.2. Листинг  детального просмотра	69
+10. Vuex	70
+10.1.  Установка и подключение Vuex	70
+10.2.  Декомпозиция store, выделение сущности объявления	72
+10.3.  Разработка  store ads	73
+10.4.  Подключение объявлений из  store	74
+10.5.  Просмотр деталей объявления	75
+11. Создание объявления	79
+11.1.  Подготовка данных объявления	79
+11.2.  Создание  action и mutation «createAd»	80
+11.3.  Отправка нового объявления	82
+12. Регистрация	84
+12.1.  Создание в store модуля user	84
+12.2.  Создание action  и  mutation  для регистрации пользователя	85
+12.3.  Отправка action для регистрации пользователя	86
+13. Сопровождение запросов	87
+13.1.  Создание модуля  store для сопровождения запросов	87
+13.2.  Создание логики shared для сопровождения запросов	88
+13.3.  Рефакторинг action «registerUser»	90
+13.4.  Подключение лоудера на экране регистрации	92
+13.5.  Редирект после успешного создания пользователя	92
+14. Логин	94
+14.1.  Создание «loginUser» action	94
+14.2.  Отправка «loginUser» action с экрана логина	95
+14.3.  Подключение лоудера на экране логина	95
+14.4.  Верстка снекбара и логика отображения ошибок	96
+15. Поддержка сессии пользователя	97
+15.1.  Создание getter isUserLoggedIn	97
+15.2.  Управление пунктами меню для залогиненного или незалогиненного пользователя	97
+15.3.  Logout	99
+15.4.  Защита роутера	101
+16. Рефакторинг создания объявления	103
+16.1.  Добавление userId в сущность объявления	103
+16.2.  Рефакторинг метода createAd	104
+16.3.  Подключение лоудера на экране создания объявления	105
+16.4.  Логика отображений объявлений пользователя	106
+16.5.  Логика отображений объявлений пользователя	106
+17. Редактирование объявления	107
+17.1.  Верстка диалогового окна	107
+17.2.  Подключение диалогового окна	110
+17.3.  Верстка полей редактирования	111
+17.4.  Логика редактирования	113
+17.5.  Создание  action updateAd.	115
+17.6.   Управление кнопкой Edit.	116
+18. Модальное окно покупки	116
+18.1.  Создание и подключение компонента BuyAdModel.	116
+18.2.  Верстка компонента BuyModel.	120
+18.3.  Логика компонента BuyAdModel.	122
+18.4.  Локальный лоудер для компонента BuyAdModel.	124
+18.5.  Создание store заказов.	125
+19. Сопровождение заказов	127
+19.1.  Создание заказа.	127
+19.2.  Подключение заказов на экране заказов.	129
+ 
+1. ВВЕДЕНИЕ 
+1.1. УСТАНОВКА СТАРТОВОГО ПРОЕКТА
+
+Запустим команду глобальной установки cli шаблонов (для создания стартовых проектов с различными настройками)
+
+npm install -g @vue/cli
+
+или
+
+sudo npm install -g @vue/cli (если на компьютере есть пароль).
+
+Запускаем запускаем команду
+
+% vue create ad_project_2026
+
+
+Vue CLI v5.0.8
+? Please pick a preset: (Use arrow keys)
+❯ Default ([Vue 3] babel, eslint) 
+  Default ([Vue 2] babel, eslint) 
+  Manually select features 
+
+Выбираем Default.
+ 
+
+Выполняем команду:
+
+% cd ad_project_2026
+
+После этого еще две команды
+
+1) Добавляем пакет vuetify
+
+frontend % vue add vuetify
+
+ 
+
+
+
+2) Добавляем пакет router
+
+frontend % vue add router
+
+Для router выбираем опции Y (yes)
+
+Откроем папку ad_project_2026 в редакторе (VSCode)
+frontend % git add .
+frontend % git commit -m'Установка пакетов vuetify и router'
+frontend % git status                                       
+On branch master
+nothing to commit, working tree clean
+
+
+Для запуска приложения выполняем команду
+
+frontend % npm run serve
+
+  App running at:
+  - Local:   http://localhost:8080/ 
+  - Network: http://192.168.0.102:8080/
+
+
+В файле package.json посмотрим версии пакетов:
+ 
+В 2025 году было:
+
+"dependencies": {
+"@mdi/font": "5.9.55",
+"core-js": "^3.8.3",
+"roboto-fontface": "*",
+"vue": "^3.2.13",
+"vue-router": "^4.0.3",
+"vuetify": "^3.0.0-beta.0",
+"webfontloader": "^1.0.0"
+},
+1.2. ЧИСТКА СТАРТОВОГО ПРОЕКТА
+Листинг файла App.vue после чистки кода.
+
+<template>
+<h1>Очистили стартовый проект</h1>
+</template>
+
+<script>
+export default {
+}
+</script>
+
+Создаем проект в github. 
+
+Проверяем ветку.
+
+% git branch
+main
+
+Комитим и пушим в удаленный репозиторий ветку.
+
+% git add .
+% git commit -m «Чистка стартового проекта»
+% git push origin main
+
+
+
+2. ВЕРСТКА ШАБЛОНА И НАВИГАЦИИ
+
+Для верстки приложения используем пакет Vuetify 3. Готовые дизайнерские решения можно выбрать на сайте https://next.vuetifyjs.com/en/components/all/ . 
+
+2.1. СОЗДАНИЕ ШАБЛОНА  (LAYOUT)
+
+Добавим в template самый простой шаблон.
+
+<template>
+  <v-app>
+  <v-navigation-drawer app></v-navigation-drawer> 
+  <v-app-bar app dark color="primary">
+    <v-app-bar-nav-icon></v-app-bar-nav-icon>
+    <v-spacer></v-spacer>
+    <v-toolbar-items class="hidden-sm-and-down">
+       <v-btn  text>Link One</v-btn> 
+       <v-btn  text>Link Two</v-btn> 
+       <v-btn  text>Link Three</v-btn>
+    </v-toolbar-items>
+  </v-app-bar>
+  <v-main>
+    
+  </v-main>
+  </v-app>
+</template>
+
+тег	объяснение
+<v-app-bar-nav-icon></v-app-bar-nav-icon>	иконка гамбургера
+<v-navigation-drawer app></v-navigation-drawer>	боковое меню
+<v-app-bar></v-app-bar>	навигационная панель
+
+2.2. Добавление иконки к кнопке
+
+Примеры работы с иконками во Vuetify можно смотреть по ссылке https://next.vuetifyjs.com/en/components/icons/.
+
+Тег иконки <v-icon icon="mdi-cake-variant"></v-icon>
+
+Для выбора картинки можно использовать ресурс https://materialdesignicons.com/
+Иконка слева 
+<v-icon  start icon="mdi-vuetify"></v-icon>
+
+Для добавления иконки в кнопку надо тег иконки надо поместить поместить в тег 
+<v-btn></v-btn>
+
+В итоге - верстка с иконкой для первой кнопки
+
+<template>
+<v-app>
+<v-navigation-drawer app></v-navigation-drawer>
+<v-app-bar app dark color="primary">
+<v-app-bar-nav-icon></v-app-bar-nav-icon>
+<v-spacer></v-spacer>
+<v-toolbar-items class="hidden-sm-and-down">
+<v-btn>
+<v-icon
+start
+icon="mdi-cake-variant"
+></v-icon>
+Link One
+</v-btn>
+<v-btn>Link Two</v-btn>
+<v-btn>Link Three</v-btn>
+</v-toolbar-items>
+</v-app-bar>
+<v-main>
+</v-main>
+</v-app>
+</template>
+
+2.3. Три шага подключения бокового меню  (drawer)
+Тег бокового меню
+<v-navigation-drawer app></v-navigation-drawer> 
+
+1) Объявление и инициализация переменной  drawer
+
+<script>
+export default {
+  data() {
+    return {
+      drawer: false,
+    }
+  }
+}
+</script>
+
+2)  Добавление v-model="drawer" в тег бокового меню
+
+<v-navigation-drawer app v-model="drawer"></v-navigation-drawer>
+
+3) Добавление переключения (toggle) на иконку гамбургера
+
+<v-app-bar-nav-icon @click="drawer = !drawer"></v-app-bar-nav-icon>
+
+Получим:
+Листинг файла App.vue
+
+<template>
+  <v-app>
+  <v-navigation-drawer app v-model="drawer"></v-navigation-drawer> 
+  <v-app-bar app dark color="primary">
+    <v-app-bar-nav-icon @click="drawer = !drawer"></v-app-bar-nav-icon>
+    <v-spacer></v-spacer>
+    <v-toolbar-items class="hidden-sm-and-down">
+       <v-btn>
+<v-icon
+start
+icon="mdi-cake-variant"
+></v-icon>
+Link One
+</v-btn>
+       <v-btn>Link Two</v-btn> 
+       <v-btn>Link Three</v-btn>
+    </v-toolbar-items>
+  </v-app-bar>
+  <v-content>
+    <router-view></router-view> 
+  </v-content>
+  </v-app>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      drawer: false
+    }
+  }
+}
+</script>
+2.4. Верстка меню в дровере
+Расположим в боковом меню тег <v-list-item> в котором организуем три блока: заголовок, разделитель и собственно меню.
+
+<v-list-item>
+    <v-list-item-content>
+          <v-list-item-title class="title">
+            КИПУ
+          </v-list-item-title>
+          	  <v-list-item-subtitle>
+            Учебный проект
+          </v-list-item-subtitle>
+    </v-list-item-content>
+</v-list-item>
+
+<v-divider></v-divider>
+
+<v-list dense>
+<v-list-item>
+<template v-slot:prepend>
+<v-icon icon="mdi-cake-variant"></v-icon>
+</template>
+<v-list-item-title>Link One</v-list-item-title>
+</v-list-item>
+</v-list>
+
+Первый блок
+ 
+<v-list-item>
+    <v-list-item-content>
+          <v-list-item-title class="title">
+            КИПУ
+          </v-list-item-title>
+          <v-list-item-subtitle>
+            Учебный проект
+          </v-list-item-subtitle>
+    </v-list-item-content>
+</v-list-item>
+
+Разделитель
+
+<v-divider></v-divider>
+
+Это навигационный список
+
+<v-list dense>
+<v-list-item>
+<template v-slot:prepend>
+<v-icon icon="mdi-cake-variant"></v-icon>
+</template>
+<v-list-item-title>Link One</v-list-item-title>
+</v-list-item>
+</v-list>
+
+
+
+
+
+
+
+
+
+2.5. Создание динамического меню
+Объявим и проинициализируем переменную links.
+
+export default {
+  data() {
+    return {
+      drawer: false,
+      links: [
+           {title:"Login", icon:"mdi-lock", url:"/login"},
+{title:"Registration",icon:"mdi-face",url:"/registration"},
+{title:"Orders",icon:"mdi-bookmark-multiple-outline",
+  url:"/orders"},
+          {title:"New ad", icon:"mdi-note-plus-outline", url:"/new"},
+          {title:"My ads", icon:"mdi-view-list-outline", url:"/list"}
+      ]
+    }
+  }
+}
+
+Используя дерективу  v-for подключим меню в двух местах
+1) в теге <v-toolbar-items> (в хедере)
+2) в теге <v-list-item> (в боковом меню)
+
+В навигационном баре
+
+<v-toolbar-items class="hidden-sm-and-down">
+<v-btn
+v-for="link in links"
+:key="link.title"
+><v-icon
+start
+:icon="link.icon"
+ ></v-icon>
+{{ link.title }}
+</v-btn>
+</v-toolbar-items>
+
+
+В боковом меню
+<v-list-item
+v-for="link in links"
+:key="link.title"
+>
+<template v-slot:prepend>
+<v-icon :icon="link.icon"></v-icon>
+</template>
+<v-list-item-title>{{ link.title }}</v-list-item-	title>
+</v-list-item>
+
+Листинг файла App.vue
+
+<template>
+<v-app>
+<v-navigation-drawer app v-model="drawer">
+<v-list-item>
+<v-list-item-content>
+<v-list-item-title class="title">
+КИПУ
+</v-list-item-title>
+<v-list-item-subtitle>
+Учебный проект
+</v-list-item-subtitle>
+</v-list-item-content>
+</v-list-item>
+<v-divider></v-divider>
+<v-list dense>
+<v-list-item
+v-for="link in links"
+:key="link.title"
+>
+<template v-slot:prepend>
+<v-icon :icon="link.icon"></v-icon>
+</template>
+<v-list-item-title>{{ link.title }}</v-list-	item-title>
+</v-list-item>
+</v-list>
+</v-navigation-drawer>
+<v-app-bar app dark color="primary">
+<v-app-bar-nav-icon @click="drawer = !drawer"></v-	app-bar-nav-icon>
+<v-spacer></v-spacer>
+<v-toolbar-items class="hidden-sm-and-down">
+<v-btn
+text
+v-for="link in links"
+:key="link.title"
+>
+<v-icon
+start
+:icon="link.icon"
+></v-icon>
+{{ link.title }}
+</v-btn>
+</v-toolbar-items>
+</v-app-bar>
+<v-main>
+</v-main>
+</v-app>
+</template>
+
+
+
+<script>
+export default {
+data() {
+return {
+drawer: false,
+links: [
+{title:"Login", icon:"mdi-lock", url:"/login"},
+{title:"Registration",icon:"mdi-face",url:"/registration"},
+{title:"Orders",icon:"mdi-bookmark-multiple-outline", url:"/orders"},
+{title:"New ad", icon:"mdi-note-plus-outline", url:"/new"},
+{title:"My ads", icon:"mdi-view-list-outline", url:"/list"}
+]
+}
+}
+}
+</script>
+
+
+
+
+
+
+
+2.6. Создание компонента HomeView.vue
+ В папке views два экрана HomeView.vue и AboutView.vue. Очистим HomeView.vue.
+
+Листинг файла views/HomeView.vue
+
+<template>
+<v-container>
+<v-row justify="center">
+<h1>Home</h1>
+</v-row>
+</v-container>
+</template>
+<script>
+export default {
+data () {
+return {
+}
+}
+}
+</script>
+
+ в App.vue добавим отображение страниц роутера
+...
+<v-main>
+<router-view></router-view>
+</v-main>
+...
+
+Заготовка для домашней страницы сделана.
+
+2.7. Создание  всех страниц
+
+В папке views создадим три папки Ads, Auth, User и компоненты для всех страниц приложения:
+В папку Ads
+1) AdView.vue
+2) AdListView.vue
+3) NewAdView.vue
+В папку Auth
+4) LoginView.vue
+5) RegistrationView.vue
+В папку User
+6) OrdersView.vue
+
+В каждый компонент скопируем содержимое HomeView.vue и поменяем заголовок в каждом компоненте.
+
+2.8. Подключение экранов к роутеру
+
+В процессе установки стартового проекта была запущена команда подключения роутера, поэтому подключать библиотеку vue-router не надо, роутер уже подключен к проекту, теперь нужно только все экраны прописать в заготовке роутера. Это файл router/index.js.
+
+Листинг файла router/index.js.
+
+import { createRouter, createWebHistory } from 'vue-router'
+import HomeView from '../views/HomeView.vue'
+
+const routes = [
+{
+path: '/',
+name: 'home',
+component: HomeView
+},
+{
+path: '/about',
+name: 'about',
+// route level code-splitting
+// this generates a separate chunk (about.[hash].js) for this route
+// which is lazy-loaded when the route is visited.
+component: () => import(/* webpackChunkName: "about" */ '../views/AboutView.vue')
+}
+]
+
+
+const router = createRouter({
+history: createWebHistory(process.env.BASE_URL),
+routes
+})
+
+export default router
+
+Проанализируем как подключен экран HomeView
+1) Подключение файла страницы
+import HomeView from '../views/HomeView.vue'
+2) Регистрация в списке роутеров
+{
+path: '/',
+name: 'home',
+component: HomeView
+},
+
+Это надо аккуратно проделать для каждого экрана. А подключение 
+{
+path: '/about',
+name: 'about',
+// route level code-splitting
+// this generates a separate chunk (about.[hash].js) for this route
+// which is lazy-loaded when the route is visited.
+component: () => import(/* webpackChunkName: "about" */ '../views/AboutView.vue')
+}
+
+убираем.
+
+
+Листинг файла router/index.js
+
+import { createRouter, createWebHistory } from 'vue-router'
+import HomeView from '../views/HomeView.vue'
+import AdListView from '../views/Ads/AdListView.vue'
+import AdView from '../views/Ads/AdView.vue'
+import NewAdView from '../views/Ads/NewAdView.vue'
+import LoginView from '../views/Auth/LoginView.vue'
+import RegistrationView from '../views/Auth/RegistrationView.vue'
+import OrdersView from '../views/User/OrdersView.vue'
+
+
+const routes = [
+{
+path: '/',
+name: 'home',
+component: HomeView
+},
+{
+path:"/ad/:id",
+name:"ad",
+component: AdView
+},
+{
+path:"/list",
+name:"list",
+component: AdListView
+},
+{
+path:"/new",
+name:"newAd",
+component: NewAdView
+},
+{
+path:"/login",
+name:"login",
+component: LoginView
+},
+{
+path:"/registration",
+name: "reg",
+component: RegistrationView
+},
+{
+path: "/orders",
+name: "orders",
+component: OrdersView
+}
+]
+
+
+const router = createRouter({
+history: createWebHistory(process.env.BASE_URL),
+routes
+})
+
+
+export default router
+
+Замечание. В проект подключена библиотека  eslint. Это библиотека, которая следит за чистотой кода. Если чистота кода разработчику не интересна, можно отключить юиюлиотеку следующим образом.
+
+В файле  vue.config.js :
+
+module.exports = {
+  ...
+  lintOnSave: false
+  ...
+}
+
+Для работы роутера осталось выполнить добавление ссылок в меню (в v-app-bar и v-navigation-drawer)
+В v-app-bar
+
+<v-btn
+v-for="link in links"
+:key="link.title"
+:to="link.url"
+>
+<v-icon
+start
+:icon="link.icon"
+></v-icon>
+{{ link.title }}
+</v-btn>
+
+
+В  v-navigation-drawer
+<v-list-item
+v-for="link in links"
+:key="link.title"
+:to="link.url"
+>
+<template v-slot:prepend>
+<v-icon :icon="link.icon"></v-icon>
+</template>
+<v-list-item-title>{{ link.title }}</v-list-item-title>
+</v-list-item>
+
+
+3. Верстка страницы логина (Login Page)
+3.1. Верстка формы
+
+Логин форму будем верстать в компоненте (Login.vue). Файл Login.vue расположен в папке components, в папке Auth.  
+
+Исходный листинг файла LoginView.vue:
+<template>
+<v-container>
+<v-row justify="center">
+<h1>Login Page</h1>
+</v-row>
+</v-container>
+</template>
+
+<script>
+export default {
+data () {
+return {
+}
+}
+}
+</script>
+
+Листинг файла LoginView.vue после добавления формы
+<template>
+<v-container>
+<v-row justify="center">
+<v-col cols="12" sm="8" lg="6">
+<v-card class="elevetion-12" >
+<v-toolbar dark color="primary" class="pl-4" >
+Login
+</v-toolbar>
+<v-card-text>
+<v-form>
+<v-text-field
+prepend-icon="mdi-account"
+name="email"
+label="Email"
+type="email">
+</v-text-field>
+<v-text-field
+prepend-icon="mdi-lock"
+name="password"
+label="Password"
+type="password">
+</v-text-field>
+</v-form>
+</v-card-text>
+<v-card-actions>
+<v-spacer></v-spacer>
+<v-btn color="primary">Login</v-btn>
+</v-card-actions>
+</v-card>
+</v-col>
+</v-row>
+</v-container>
+</template>
+<script>
+export default {
+data () {
+return {
+}
+}
+}
+</script>
+
+3.2. Добавление переменных для полей ввода
+
+<template>
+<v-container>
+<v-row justify="center">
+<v-col cols="12" sm="8" lg="6">
+<v-card class="elevetion-12" >
+<v-toolbar dark color="primary" class="pl-4" >
+Login
+</v-toolbar>
+<v-card-text>
+<v-form>
+<v-text-field
+prepend-icon="mdi-account"
+name="email"
+label="Email"
+type="email"
+v-model="email"
+>
+</v-text-field>
+<v-text-field
+prepend-icon="mdi-lock"
+name="password"
+label="Password"
+type="password"
+v-model="password"
+>
+</v-text-field>
+</v-form>
+</v-card-text>
+<v-card-actions>
+<v-spacer></v-spacer>
+<v-btn color="primary">Login</v-btn>
+</v-card-actions>
+</v-card>
+</v-col>
+</v-row>
+</v-container>
+</template>
+<script>
+export default {
+data () {
+return {
+email: "",
+password: ""
+}
+}
+}
+</script>
+
+
+v-model="email"
+v-model="password"	Связывание значений в полях ввода и переменных email, password
+data () { 
+		return {
+		} 	
+	}	Блок объявления и инициализации переменных
+data () { 
+		return {
+          email: "",
+          password: ""
+		} 	
+	}	Объявление и инициализация переменных email, password
+
+
+
+3.3. Валидация полей ввода
+
+Шаги подключения валидации:
+
+1) В форму добавляем 
+v-model="valid" - переменную для проверки валидации
+ref="form" - метка тега формы для обращения через переменную $refs
+validation - атрибут для поддерки формой валидации
+
+Получаем
+<v-form v-model="valid" ref="form" validation>
+
+2) Объявляем переменную valid и инициализацируем значением  false  в блоке объявлений и инициализации переменных
+3) Объявление  переменных - правил валидации поля email и поля password.
+data () { 
+		return {
+			email: "",
+			password: "",
+			valid: false,
+			emailRules: [
+			v => !!v || 'E-mail is required',
+         	v => /.+@.+\..+/.test(v) || 'E-mail must be 				valid'
+			],
+			passwordRules: [
+	        v => !!v || 'Password is required',
+	        v => (v && v.length >= 6) || 'Password must 			be more or equel than 6 characters'
+	        ]
+		} 	
+	}
+
+3) Подключение правил валидации поля email и поля password.
+<v-text-field
+	prepend-icon="mdi-account" 
+	name="email" 
+	label="Email" 
+	type="email" 
+	v-model="email"
+	:rules="emailRules" >
+</v-text-field>
+<v-text-field  
+	prepend-icon="mdi-lock" 
+name="password" 
+label="Password" 
+	type="password" 
+	v-model="password" 
+	:rules="passwordRules">
+</v-text-field>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Окончательный листинг подключения валидации
+Листинг файла LoginView.vue после добавления валидации:
+
+<template> 
+	<v-container>
+<v-row justify="center">
+<v-col cols="12" sm="8" lg="6">
+
+				<v-card class="elevetion-12">
+					<v-toolbar dark color="primary">
+						<v-toolbar-title>Login
+</v-toolbar-title>
+					</v-toolbar>
+					<v-card-text>
+					<v-form v-model="valid" ref="form"
+ 					validation>
+						<v-text-field
+							prepend-icon="mdi-account" 
+							name="email" 
+							label="Email" 
+							type="email" 
+							v-model="email"
+							:rules="emailRules" >
+						</v-text-field>
+						<v-text-field  
+							prepend-icon="mdi-lock" 
+							name="password" 
+							label="Password" 
+							type="password" 
+							v-model="password" 
+							:rules="passwordRules"
+						></v-text-field>
+						</v-form> 
+					</v-card-text>
+					<v-card-actions>
+						<v-spacer></v-spacer>
+						<v-btn color="primary">
+Login
+</v-btn>
+					</v-card-actions>	
+				</v-card>
+			</v-col>
+		</v-row> 
+	</v-container>
+</template>
+
+<script>
+	
+export default {
+	data () { 
+		return {
+			email: "",
+			password: "",
+			valid: false,
+			emailRules: [
+				v => !!v || 'E-mail is required',
+        			v => /.+@.+\..+/.test(v) || 'E-mail must 					be valid'
+			],
+			passwordRules: [
+				v => !!v || 'Name is required',
+        			v => (v && v.length >= 6) || 'Password 					must be more or equel than 6 							characters',
+			]
+		} 	
+	}
+} 
+</script>
+
+
+3.4. Submit  формы
+
+На кнопку Login добавим прослушку события  click c обработчиком onSubmit. Метод onSubmit объявим в блоке methods.
+
+1) Обработчик добавляем в шаблон
+
+<v-btn 
+color="primary"
+	@click="onSubmit">
+	Login
+</v-btn>
+
+2) Блок методов добавляем в скрипт
+
+methods: {
+	onSubmit(){
+	}
+}
+
+Для проверки валидации формы в обработчике события воспользуемся ref="form"
+
+<v-form v-model="valid" ref="form" validation>
+
+methods: {
+onSubmit(){
+		if (this.$refs.form.validate()){
+
+		}
+	}
+}
+
+В onSubmit добавим пользователя с полями формы для регистрации
+
+methods: {
+onSubmit(){
+		if (this.$refs.form.validate()){
+			const user = {
+				email: this.email,
+				password: this.password
+			}
+			console.log(user)
+		}
+	}
+}
+
+Заключительным шагом кнопку Login сделаем неактивной пока введенные поля не провалидируются.
+<v-btn 
+	color="primary"
+	@click="onSubmit"
+	:disabled="!valid"
+>
+	Login
+</v-btn>
+
+
+
+
+
+
+
+
+
+
+Листинг LoginView.vue
+
+<template> 
+	<v-container>
+		<v-row justify="center">
+<v-col cols="12" sm="8" lg="6">
+
+			<v-card class="elevetion-12">
+			<v-toolbar dark color="primary">
+				<v-toolbar-title>Login</v-toolbar-title>
+			</v-toolbar>
+				<v-card-text>
+					<v-form v-model="valid" ref="form" validation>
+					<v-text-field
+					prepend-icon="mdi-account" 
+					name="email" 
+					label="Email" 
+					type="email" 
+					v-model="email"
+					:rules="emailRules" 
+					>
+					</v-text-field>
+					<v-text-field  
+					prepend-icon="mdi-lock" 
+					name="password" 
+					label="Password" 
+					type="password" 
+					v-model="password"
+					:rules="passwordRules" 
+					></v-text-field>
+					</v-form> 
+				</v-card-text>
+				<v-card-actions>
+					<v-spacer></v-spacer>
+					<v-btn 
+					color="primary"
+					@click="onSubmit"
+					:disabled="!valid"
+					>
+						Login
+					</v-btn>
+				</v-card-actions>	
+			</v-card>
+			</v-col>
+		</v-row> 
+	</v-container>
+</template>
+<script>
+export default {
+	data () { 
+		return {
+			email: "",
+			password: "",
+			valid: false,
+			emailRules: [
+			v => !!v || 'E-mail is required',
+        	v => /.+@.+\..+/.test(v) || 'E-mail must be valid'
+			],
+			passwordRules: [
+	        v => !!v || 'Password is required',
+	        v => (v && v.length >= 6) || 'Password must be more or equel than 6 characters'
+	        ]
+		} 	
+	},
+	methods: {
+		onSubmit(){
+			if (this.$refs.form.validate()){
+				const user = {
+					email: this.email,
+					password: this.password
+				}
+				console.log(user)
+			}
+		}
+	}
+} 
+</script>
+
+4. Верстка страницы регистрации (Registration Page)
+4.1. Верстка формы
+Первым шагом верстки скопируем LoginView.vue в RegistrationView.vue. Форму для регистрации будем создавать на основе логин формы.
+
+Название формы
+<v-toolbar-title>Login</v-toolbar-title>
+поменяем на 
+<v-toolbar-title>Registration</v-toolbar-title>
+
+Название кнопки
+<v-btn >Login</v-btn>
+поменяем на 
+<v-btn >Create Account</v-btn>
+
+4.2. Добавление поля Confirm Password
+
+
+Скопируем поле Password и добавим еще одно поле под полем Password. Изменим название поля, переменную и новые правила валидации
+
+<v-text-field  
+	prepend-icon="mdi-lock" 
+name="confirm-password" 
+	label="Confirm Password" 
+	type="password" 
+	v-model="confirmPassword"
+	:rules="confirmPasswordRules" 
+></v-text-field>
+
+Добавим переменную confirmPassword в блок data и правила валидации для поля подтверждения пароля
+
+confirmPasswordRules: [
+	v => !!v || 'Password is required',
+	v => v === this.password || 'Password should match'
+]
+
+Первое правило валидации - поле обязательно для заполнения - одинаковое для всех трезх полей формы. Второе правило:
+v => v === this.password || 'Password should match'
+Введенное значение должно совпадать со значением переменной  password.
+
+Окончательный листинг формы RegistrationView.vue
+
+<template> 
+	<v-container>
+		<v-row justify="center">
+<v-col cols="12" sm="8" lg="6">
+			<v-card class="elevetion-12">
+			<v-toolbar dark color="primary">
+				<v-toolbar-title>Registration</v-toolbar-title>
+			</v-toolbar>
+				<v-card-text>
+					<v-form v-model="valid" ref="form" validation>
+					<v-text-field
+					prepend-icon="mdi-account" 
+					name="email" 
+					label="Email" 
+					type="email" 
+					v-model="email"
+					:rules="emailRules" 
+					>
+					</v-text-field>
+					<v-text-field  
+					prepend-icon="mdi-lock" 
+					name="password" 
+					label="Password" 
+					type="password" 
+					v-model="password"
+					:rules="passwordRules" 
+					></v-text-field>
+					<v-text-field  
+					prepend-icon="mdi-lock" 
+					name="confirm-password" 
+					label="Confirm Password" 
+					type="password" 
+					v-model="confirmPassword"
+					:rules="confirmPasswordRules" 
+					></v-text-field>
+					</v-form> 
+				</v-card-text>
+				<v-card-actions>
+					<v-spacer></v-spacer>
+					<v-btn 
+					color="primary"
+					@click="onSubmit"
+					:disabled="!valid"
+					>
+						Create Account
+					</v-btn>
+				</v-card-actions>	
+			</v-card>
+			</v-cal>
+		</v-row> 
+	</v-container>
+</template>
+<script>
+export default {
+	data () { 
+		return {
+			email: "",
+			password: "",
+			confirmPassword: "",
+			valid: false,
+			emailRules: [
+			v => !!v || 'E-mail is required',
+        	v => /.+@.+\..+/.test(v) || 'E-mail must be valid'
+			],
+			passwordRules: [
+	        v => !!v || 'Password is required',
+	        v => (v && v.length >= 6) || 'Password must be more or equel than 6 characters'
+	        ],
+	        confirmPasswordRules: [
+	        v => !!v || 'Password is required',
+	        v => v === this.password || 'Password should match'
+	        ]
+		} 	
+	},
+	methods: {
+		onSubmit(){
+			if (this.$refs.form.validate()){
+				const user = {
+					email: this.email,
+					password: this.password
+				}
+				console.log(user)
+			}
+		}
+	}
+} 
+</script>
+
+
+
+4.3. lazy-validation
+
+
+Обратим внимание, что валидация в форме происходит при вводе каждого символа. Такая форма валидации неудобна в использовании. Заменим атрибут формы validation на lazy-validation. При этом валидация начнет отрабатывать при смене фокуса и обеспечит более удобный интерфейс.
+
+Было
+<v-form v-model="valid" ref="form" validation>
+Стало
+<v-form v-model="valid" ref="form" lazy-validation>
+
+
+
+
+5. Верстка главной страницы (Home Page)
+5.1. Добавление ссылки на главную страницу
+Навигация приложения расположена в файле App.vue.
+При этом, навигация у нас организована в вверху экрана (тег <v-app-bar>) и слева (тег <v-navigation-drawer>). Ссылку на главный экран добавим в тег <v-app-bar>
+
+<v-app-bar app dark color="primary">
+    <v-app-bar-nav-icon @click="drawer = !drawer"></v-	app-bar-nav-icon>
+    		<v-toolbar-title>
+<v-btn to="/">
+Home
+</v-btn>
+</v-toolbar-title>
+    		<v-spacer></v-spacer>
+...
+</v-app-bar>
+
+Разместим ссылку в файле App.vue перед <v-spacer> в теге <v-app-bar>.
+
+
+5.2. Раздедение главного экрана на две области - Carousel и Grid
+Переходим теперь на экран HomeView.vue.
+Продублируем содержимое тега <template> 
+<template>
+<v-container>
+<v-row justify="center">
+<v-col cols="12" xs="12">
+<h1>Carousel</h1>
+</v-col>
+</v-row>
+</v-container>
+<v-container>
+<v-row justify="center">
+<v-col cols="12" xs="12">
+<h1>Grid</h1>
+</v-col>
+</v-row>
+</v-container>
+</template>
+
+В первый <v-container> помещаем карусель, во второй grid c карточками продуктов
+
+<template>
+<v-container>
+<v-row justify="center">
+<v-col cols="12" xs="12">
+<v-carousel>
+<v-carousel-item 
+cover
+></v-carousel-item>
+</v-carousel>
+</v-col>
+</v-row>
+</v-container>
+<v-container>
+<v-row justify="center">
+<v-col cols="12" xs="12">
+<v-card>
+<v-img
+height="200px"
+></v-img>
+<v-card-title primary-title>
+<div>
+<h3
+class="headline mb0"
+>Здесь будет заголовок</h3>
+<div>Здесь будет описание</div>
+</div>
+</v-card-title>
+<v-card-actions>
+<v-spacer></v-spacer>
+<v-btn text>Open</v-btn>
+<v-btn raised color="primary">
+Buy
+</v-btn>
+</v-card-actions>
+</v-card>
+</v-col>
+</v-row>
+</v-container>
+</template>
+
+5.3. Подготовка данных для главного экрана
+В обоих областях главного экрана будем отображать одни и теже данные просто в разном стиле. Данные описывают объявления о продаже.
+
+data () { 
+	return {
+		ads:[
+			{
+				title:"First",
+				desc:"First Desc",
+				promo: true,
+				src: "https://cdn.vuetifyjs.com/images/carousel/squirrel.jpg",
+				id:"1"
+			},
+			{
+				title:"Second",
+				desc:"Second Desc",
+				promo: true,
+				src: "https://cdn.vuetifyjs.com/images/carousel/sky.jpg",
+				id:"2"
+			},
+			{
+				title:"Third",
+				desc:"Thitd Desc",
+				promo: true,
+				src: "https://cdn.vuetifyjs.com/images/carousel/bird.jpg",
+				id:"3"
+			},
+			{
+				title:"Fouth",
+				desc:"Fouth Desc",
+				promo: true,
+				src: "https://cdn.vuetifyjs.com/images/carousel/planet.jpg",
+				id:"4"
+			}
+		]
+	} 	
+}
+Переменная ads - массив объектов (4 объекта), каждый объект ad имеет структуру:
+{
+title: "...",
+	desc:"...",
+	promo: true,
+	src: "...",
+	id:""
+}
+title	Заголовок объявления
+desc	Описание товара
+promo 	Значение переменной promo - true или false определяет показывать объявление в карусели (true) или нет (false)
+src	Адрес картинки
+id	Уникальный идентификатор объявления
+
+5.4. Подключение данных к карусели
+<v-carousel>
+	<v-carousel-item
+		v-for="ad in ads"
+		:key="ad.id"
+		:src="ad.src"
+cover	
+>					
+</v-carousel-item>
+</v-carousel>
+
+v-for	Применяем дерективу цикла - v-for
+:key	Для корректной работы v-for каждый элемент цикла должен иметь уникальный key
+:src	Адрес картинки для элемента карусели
+
+
+Для добавления к элементам карусели ссылки, на детальный просмотр объявления, добавим в <v-carousel-item> кнопку
+
+<div class="ad-link">
+	<v-btn class="error" :to="'/ad/' + ad.id">
+		{{ ad.title }}
+	</v-btn>
+</div>
+
+<style scoped>
+	.ad-link {
+		position:absolute;
+		bottom: 50px;
+		left:50%;
+		background: rgb(0,0,0,0.5);
+		transform: translate(-50%,0);
+		padding: 5px 15px;
+		border-top-right-radius: 5px;
+		border-top-left-radius: 5px;
+	}
+</style>
+
+5.5. Подключение данных к grid
+
+<v-container grid-list-lg>
+	<v-layout row wrap> 
+		<v-flex xs12 sm6 md4
+			v-for="ad in ads"
+			:key="ad.id"
+		>
+		<v-card>
+		<v-img
+		:src="ad.src"
+      	height="200px"
+		></v-img>
+		<v-card-title primary-title>
+		<div>
+		<h3 class="headline mb-0">{{ad.title}}</h3>
+		<div>{{ad.desc}}</div>
+		</div>
+		</v-card-title>
+		<v-card-actions>
+		<v-spacer></v-spacer>
+		<v-btn text :to="'/ad/' + ad.id">
+			Open
+		</v-btn>
+		<v-btn raised color="primary">
+			Buy
+		</v-btn>
+		</v-card-actions>	
+	    </v-card>
+</v-flex>
+</v-layout> 
+</v-container>
+
+Окончательный листинг Home.vue
+<template> 
+	<div>
+	<v-container fluid>
+		<v-layout row> 
+			<v-flex xs12>
+				<v-carousel>
+					<v-carousel-item
+					v-for="ad in ads"
+					:key="ad.id"
+					:src="ad.src"
+					>
+						<div class="ad-link">
+							<v-btn class="error" :to="'/ad/' + ad.id">
+								{{ ad.title }}
+							</v-btn>
+						</div>
+					</v-carousel-item>
+				</v-carousel>
+			</v-flex>
+		</v-layout> 
+	</v-container>
+	<v-container grid-list-lg>
+		<v-layout row wrap> 
+			<v-flex xs12 sm6 md4
+			v-for="ad in ads"
+			:key="ad.id"
+			>
+				<v-card>
+					<v-img
+					:src="ad.src"
+					height="200px"
+					></v-img>
+					<v-card-title primary-title>
+						<div>
+						<h3 class="headline mb-0">{{ad.title}}</h3>
+						<div>{{ad.desc}}</div>
+						</div>
+					</v-card-title>
+					<v-card-actions>
+					<v-spacer></v-spacer>
+					<v-btn text :to="'/ad/' + ad.id">
+						Open
+					</v-btn>
+					<v-btn raised color="primary">
+						Buy
+					</v-btn>
+				</v-card-actions>	
+					
+				</v-card>
+			</v-flex>
+		</v-layout> 
+	</v-container>
+	</div>
+</template>
+<script>
+export default {
+	data () { 
+		return {
+			ads:[
+			{
+				title:"First",
+				desc:"First Desc",
+				promo: true,
+				src: "https://cdn.vuetifyjs.com/images/carousel/squirrel.jpg",
+				id:"1"
+			},
+			{
+				title:"Second",
+				desc:"Second Desc",
+				promo: true,
+				src: "https://cdn.vuetifyjs.com/images/carousel/sky.jpg",
+				id:"2"
+			},
+			{
+				title:"Third",
+				desc:"Thitd Desc",
+				promo: true,
+				src: "https://cdn.vuetifyjs.com/images/carousel/bird.jpg",
+				id:"3"
+			},
+			{
+				title:"Fouth",
+				desc:"Fouth Desc",
+				promo: true,
+				src: "https://cdn.vuetifyjs.com/images/carousel/planet.jpg",
+				id:"4"
+			}
+
+			]
+		} 	
+	}
+} 
+</script>
+<style scoped>
+	.ad-link {
+		position:absolute;
+		bottom: 50px;
+		left:50%;
+		background: rgb(0,0,0,0.5);
+		transform: translate(-50%,0);
+		padding: 5px 15px;
+		border-top-right-radius: 5px;
+		border-top-left-radius: 5px;
+	}
+</style>
+
+
+
+6. Верстка страницы заказов (Orders Page)
+6.1. Верстка списка заказов
+Перейдем к верстке страницы заказов. На этом экране пользователь будет просматривать заказы товаров по объявлениям и помечать обработанные заказы
+
+В исходный шаблон экрана добавим управление размера списка в зависимости от разрешения экрана. (sm="8" lg="6" - 8 и 6 колонок из 12)
+
+<template>
+<v-container>
+<v-row justify="center">
+<v-col cols="12" sm="8" lg="6">
+<h1 class="text--secondary mb-3 mt-3">Orders</h1>
+</v-col>
+</v-row>
+</v-container>
+</template>
+
+В компонентах рекомендованных Vuetify 3 выберем список.
+
+<v-list subheader two-line flat>
+<v-list-item>
+
+<template v-slot:prepend>
+<v-list-item-action>
+<v-checkbox
+input-value="false"
+color="primary"
+></v-checkbox>
+</v-list-item-action>
+</template>
+
+<v-list-item-title>Title</v-list-item-title>
+<v-list-item-subtitle>Phone</v-list-item-subtitle>
+
+<template v-slot:append>
+<v-list-item-action>
+<v-btn class="primary">Open</v-btn>
+</v-list-item-action>
+</template>
+</v-list-item>
+</v-list>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+6.2. Подготовка и подключение данных для экрана заказов
+Сформируем структуру заказа
+
+orders: [
+{
+		id:"123",
+		name:"Kostya",
+		phone:"+7(978)000-00-05",
+		adId:"1",
+		done:true
+	}
+	]
+
+id	Уникальный идентификатор заказа
+name	Имя заказчика
+phone 	Телефон заказчика
+adId	Уникальный идентификатор объявления на которое сделан заказ
+done	Значение переменной done - true или false определяет обработан заказ пользователем или нет
+
+
+Подключим данные orders к списку заказов
+
+<v-list subheader two-line flat>
+<v-list-item v-for="order in orders" 
+	:key="order.id">
+<template v-slot:prepend>
+<v-list-item-action>
+<v-checkbox
+:input-value="order.done"
+color="primary"
+></v-checkbox>
+</v-list-item-action>
+</template>
+<v-list-item-title>{{ order.name }}</v-list-item-title>
+<v-list-item-subtitle>{{ order.phone }}</v-list-item-subtitle>
+
+<template v-slot:append>
+<v-list-item-action>
+<v-btn class="primary" :to="'/ad/' + order.adId">Open</v-btn>
+</v-list-item-action>
+</template>
+</v-list-item>
+</v-list>
+
+6.3. ОБРАБОТКА КЛИКА НА CHECKBOX
+ Перейдем к подключению обработки клика на checkbox
+
+<v-list-item-action>
+<v-checkbox
+:input-value="order.done"
+color="primary"
+@click="markDone(order)"
+></v-checkbox>
+</v-list-item-action>
+
+methods: {
+markDone(order) {
+order.done = !order.done;
+console.log(order.done);
+},
+},
+
+
+
+7. Верстка страницы создания объявления (NewAd Page)
+7.1. Верстка формы
+
+Поля, которые нужны для создания объявления определяются структурой сущности ad
+
+{
+title: "...",
+	desc:"...",
+	promo: true,
+	src: "...",
+	id:""
+}
+
+
+<template>
+<v-container>
+<v-row>
+<v-col cols="8" offset="2">
+<h1 class="text--secondary mb-3 mt-3">Create Ad</h1>
+
+
+</v-col>
+</v-row>
+</v-container>
+</template>
+
+Под заголовком добавим форму (форму сожно взять со страницы логика и модифицировать)
+
+<v-form v-model="valid" ref="form" validation>
+<v-text-field
+name="title"
+label="Ad Title"
+type="text"
+v-model="title"
+:rules="[(v) => !!v || 'Title is required']"
+>
+</v-text-field>
+<v-textarea
+name="description"
+label="Ad Description"
+type="text"
+v-model="description"
+:rules="[(v) => !!v || 'Description is required']"
+class="mb-3"
+></v-textarea>
+</v-form>
+
+После формы создадим 4 одинаковых блока.
+
+<v-row>
+<v-col cols="8">
+
+</v-col>
+</v-row>
+
+В первый блок поместим кнопку
+
+<v-row>
+<v-col cols="8">
+<v-btn class="mt-3" color="warning">
+Upload
+<v-icon right dark>mdi-cloud- upload</v-icon>
+</v-btn>
+</v-col>
+</v-row>
+
+Это кнопка для загрузки картинки объявления.
+
+Во второй блок поместим превью картинки
+
+<v-row>
+<v-col cols="8">
+<img
+src="https://cdn.vuetifyjs.com/images/carousel/squirrel.jpg"
+height="150"
+class="mt-3"
+/>
+</v-col>
+</v-row>
+
+Картинка белки поставлена для отладки превью.
+
+В третий блок добавляем переключатель
+<v-row>
+<v-col cols="8">
+<v-switch v-model="promo" label="Ad to
+  	Promo?"></v-switch>
+</v-col>
+</v-row>
+
+Для определения значения переменной promo которая отвечает за отображение объявления в карусели главной страницы.
+И наконец в четвертый блок кнопку создания объявления.
+
+<v-row>
+<v-col cols="8">
+<v-spacer></v-spacer>
+<v-btn
+color="success"
+@click="createAd"
+:loading="loading"
+:disabled:="!valid || loading"
+>Create Ad</v-btn>
+</v-col>
+</v-row>
+
+7.2. Объявление переменных и метода
+Все переменные формы и метод клика на кнопку Create Ad теперь надо объявить и инициализировать.
+
+data () { 
+      return {
+valid: false,
+	title: "",
+	description: "",
+	promo: true
+        } 	
+},
+methods: {
+      createAd(){
+
+      }
+}
+
+Метод createAd реализуем аналогично методу onSubmit на странице логина
+
+createAd(){
+if (this.$refs.form.validate()){
+	const ad = {
+		title: this.title,
+		desc: this.description,
+		promo: this.promo
+	}
+	console.log(ad)
+	}
+}
+
+
+8. Верстка страницы списка объявлений пользователя (AdList Page)
+8.1. Верстка  списка
+
+Начнем верстку экрана списка объявлений как экраны создания объявления  и списка заказов.
+
+<template>
+<v-container>
+<v-row justify="center">
+<v-col cols="12" sm="8" lg="6">
+<h1 class="text--secondary mb-3 mt-3">My ads</h1>
+<v-card>
+
+</v-card>
+</v-col>
+</v-row>
+</v-container>
+</template>
+
+Для верстки элемента списка воспользуемся v-card 
+
+<v-card v-for="ad in ads" :key="ad.id" class="mb-3" max-width="1000">
+<v-row>
+<v-col xs="4">
+
+</v-col>
+
+<v-col xs="8">
+
+</v-col>
+</v-row>
+</v-card>
+
+
+По горизонтали - 4 колонки будет занимать картинка и 8 текст и кнопка. 
+Блок картинки:
+
+<v-col xs="4">
+<v-img :src="ad.src" height="175px" cover>
+</v-img>
+</v-col>
+
+Блок текста и кнопки:
+
+<v-col xs="8">
+<h2 class="text--primary">{{  }}</h2>
+<p style="height: 85px; overflow: hidden; text-overflow: ellipsis;">{{  }}</p>
+<v-card-actions>
+<v-spacer></v-spacer>
+<v-btn color="primary" variant="text" :to="">
+Open
+</v-btn>
+</v-card-actions>
+</v-col>
+
+Верстку карточки объявления следует проводить с учетом того, что структура объявления уже известна. Напромним:
+ 
+{
+title: "...",
+	desc:"...",
+	promo: true,
+	src: "...",
+	id:""
+}
+
+title	Заголовок объявления
+desc	Описание товара
+promo 	Значение переменной promo - true или false определяет показывать объявление в карусели (true) или нет (false)
+src	Адрес картинки
+id	Уникальный идентификатор объявления
+
+Для списка объявлений пользователя на этапе верстки предусмотрим:
+
+ 1) Картинку
+
+<v-img
+height="175px"
+></v-img>
+
+2) Заголовок
+
+<h2 class="text--primary">{{}}</h2>
+
+3) Описание товара
+
+<p>{{ }}</p>
+
+8.2. Подключение данных к списку
+
+Данные для заполнения списка возьмем с главной страницы (Home Page). В первое объявление добавим более длинное описание для проверки верстки.
+
+data () { 
+	return {
+	ads:[
+	{
+		title:"First",
+		desc:"First Desc",
+		promo: true,
+src:"https://cdn.vuetifyjs.com/images/carousel/squirrel.jpg",
+		id:"1"
+	},
+	{
+		title:"Second",
+		desc:"Second Desc",
+		promo: true,
+		src:"https://cdn.vuetifyjs.com/images/carousel/sky.jpg",
+		id:"2"
+	},
+	{
+		title:"Third",
+		desc:"Thitd Desc",
+		promo: true,
+		src:"https://cdn.vuetifyjs.com/images/carousel/bird.jpg",
+		id:"3"
+	},
+	{
+		title:"Fouth",
+		desc:"Fouth Desc",
+		promo: true,
+		src:"https://cdn.vuetifyjs.com/images/carousel/planet.jpg",
+		id:"4"
+	}
+	]
+} 	
+}
+
+
+Используя v-for для тега <v-card> подключим данные к верстке.
+
+<v-card v-for="ad in ads" :key="ad.id" class="mb-3" max-width="1000">
+<v-row>
+<v-col xs="4">
+<v-img :src="ad.src" height="175px" 
+cover></v-img>
+</v-col>
+<v-col xs="8">
+<h2 class="text--primary">{{ ad.title
+ }}</h2>
+<p style="height: 85px; overflow: hidden;
+ text-overflow: ellipsis;">{{ ad.desc 
+}}</p>
+<v-card-actions>
+<v-spacer></v-spacer>
+<v-btn color="primary" variant="text" :to="'/ad/' + ad.id">
+Open
+</v-btn>
+</v-card-actions>
+</v-col>
+</v-row>
+</v-card>
+
+ 
+
+
+
+
+
+9. Верстка страницы детального просмотра объявления
+9.1. Верстка  детального просмотра
+
+Для детального просмотра снова возьмем ui в виде карточки (<v-card>)
+
+<template>
+<v-container>
+<v-row>
+<v-col cols="12">
+<v-card class="mt-5">
+
+</v-card>
+</v-col>
+</v-row>
+</v-container>
+</template>
+
+Заполним три выделенных  блока временными данными. Это три блока (картинка, текст, кнопки). Три блока:
+
+<v-card class="mt-5">
+
+<v-img
+height="400px"
+:src="ad.src"
+cover
+></v-img>
+
+<v-card-text>
+</v-card-text>
+
+<v-card-actions>
+</v-card-actions>
+
+</v-card>
+
+Временные данные:
+
+<v-card class="mt-5">
+<v-img
+height="400px"
+src="https://cdn.vuetifyjs.com/images/carousel/squirrel.jpg"
+cover
+></v-img>
+<v-card-text>
+<h1 class="text--primary mb-3">Lorem Ipsum</h1>
+<p>
+Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
+</p>
+</v-card-text>
+<v-card-actions>
+<v-spacer></v-spacer>
+<v-btn  class="warning">Edit</v-btn>
+	<v-btn class="success">Buy</v-btn>
+</v-card-actions>
+</v-card>
+
+
+9.2. Листинг  детального просмотра
+
+После добавления временных данных полный листинг детального просмотра получится следующим.
+Листинг AdView.vue
+
+<template>
+<v-container>
+<v-row>
+<v-col cols="12">
+<v-card class="mt-5">
+<v-img
+height="300px"	src="https://cdn.vuetifyjs.com/images/carousel/squirrel.jpg"
+></v-img>
+
+	<v-card-text>
+	<h1 class="text--primary mb-3">Lorem
+ 	Ipsum</h1>
+	<p>Lorem Ipsum has been the industry's 	unknown printer took a galley of type and 	scrambled it to make a type specimen book. It 	has survived not only five centuries, but also 	the leap into electronic typesetting, 	remaining essentially unchanged. It was 	popularised in the 1960s with the release of 	Letraset sheets containing Lorem Ipsum 	passages, and more recently with desktop 	publishing software like Aldus PageMaker 	including versions of Lorem Ipsum.</p>
+	</v-card-text>
+
+	<v-card-actions>
+		<v-spacer></v-spacer>
+		<v-btn text class="warning">Edit</v-btn>
+		<v-btn class="success">Buy</v-btn>
+	</v-card-actions>
+</v-card>
+</v-col>
+</v-row>
+</v-container>
+</template>
+
+<script>
+export default {
+	data () { 
+		return {
+		} 	
+	}
+} 
+</script>
+
+
+
+ 
+
+
+10. Vuex
+10.1.  Установка и подключение Vuex
+
+В папке проекта выполним команду устновки библиотеки vuex
+npm install vuex --save
+
+Библиотека Vuex это библиотека для управления данными приложения.
+Проверим, что пакет установился, в файле package.json
+
+"dependencies": {
+    ...
+    "vuex": "^4.1.0"
+  },
+
+
+В папке src создадим новую папку store и в ней файл index.js
+
+import { createStore } from 'vuex'
+
+const store = createStore({
+modules:{
+}
+})
+
+export default store
+
+
+Для управления данными мы декомпозируем store - то есть организуем структуру данных блоками (models).
+В главном файле приложения подключим store
+
+import App from './App.vue'
+import vuetify from './plugins/vuetify'
+import { loadFonts } from './plugins/webfontloader'
+import router from './router'
+import store from './store'
+
+
+loadFonts()
+
+
+createApp(App)
+.use(router)
+.use(store)
+.use(vuetify)
+.mount('#app')
+
+
+
+10.2.  Декомпозиция store, выделение сущности объявления
+
+
+Для управления данными мы декомпозируем store - то есть организуем структуру данных блоками (models).Выделим первую сущность - объявления ( ads)
+
+В папке store создадим новый файл ads.js.  В файле ads.js оргпнизуем стандартную store структуру
+
+export default {
+state: {},
+mutations: {},
+actions: {},
+getters: {}
+}
+
+
+Подключим модуль ads в главном файле store index.js
+
+import { createStore } from 'vuex'
+import ads from './ads'
+
+
+const store = createStore({
+modules:{
+ads
+}
+})
+
+
+export default store
+
+
+10.3.  Разработка  store ads
+
+Для заполнения state скопируем тестовые данные ads из компонента Home.vue
+
+state: {
+		ads:[
+			{
+				title:"First",
+				desc:"First Desc",
+				promo: true,
+		src:"https://cdn.vuetifyjs.com/images/carousel/squirrel.jpg",
+				id:"1"
+			},
+			{
+				title:"Second",
+				desc:"Second Desc",
+				promo: true,
+			src:"https://cdn.vuetifyjs.com/images/carousel/sky.jpg",
+				id:"2"
+			},
+			{
+				title:"Third",
+				desc:"Thitd Desc",
+				promo: true,
+			src:"https://cdn.vuetifyjs.com/images/carousel/bird.jpg",
+				id:"3"
+			},
+			{
+				title:"Fouth",
+				desc:"Fouth Desc",
+				promo: true,
+			src:"https://cdn.vuetifyjs.com/images/carousel/planet.jpg",
+				id:"4"
+			}
+	]
+}
+
+Для получения этих данных из store создадим getters. Объявления нам понадобятся в трех местах - в карусели на главном экране (те объявления у которых promo равно true), в grid на главном экране (просто все объявления)и на экране пользователя понадобятся объявления пользователя.
+
+getters: {
+		ads(state) {
+			return state.ads
+		},
+		promoAds(state) {
+			return state.ads.filter(ad => {
+				return ad.promo
+			})
+		},
+		myAds(state) {
+			return state.ads
+	}
+}
+
+10.4.  Подключение объявлений из  store
+На странице Home Page удалим блок data и добавим блок 
+computed
+
+computed:  { 
+	promoAds() {
+		return this.$store.getters.promoAds
+	},
+	ads() {
+		return this.$store.getters.ads
+	}
+}
+
+Теперь в карусели будем показывать promoAds
+
+<v-carousel-item
+	v-for="ad in promoAds"
+	:key="ad.id"
+	:src="ad.src">
+
+ В блоке grid ничего менять не надо.
+Осталось подключить объявления на странице объявлений пользователя - My ads.
+Переходим в компонент AdList.vue удаляем блок data, добавляем блок computed.
+
+computed: {
+	 	myAds(){
+	 		return this.$store.getters.myAds
+	 	}
+	 }
+
+В директиве v-for поправим переменную 
+
+<v-card 
+	class="elevation-10 mb-5"
+	v-for="ad in myAds"
+	:key="ad.id">
+
+10.5.  Просмотр деталей объявления
+По ссылке  /ad/id для каждого объявления с уникальным идентификатором id на экране открывается  AdView.vue компонент. 
+Прежде всего обеспечим получение параметра id  на экране. Для этого:
+1) В роутере добавляем свойство  props  со значение true
+
+{
+	path:"/ad/:id",
+	props: true,
+	name:"ad",
+	component:Ad
+}
+
+2) На экране детального просмотра добавляем
+
+export default {
+	props: ['id'],
+	data () { 
+		return {
+		} 	
+	}
+} 
+
+В результате этих двух шагов у нас на экрене детального просмотра есть id  просматриваемого объявления.
+Для того чтобы убедится в этом в начале станицы сделаем вывод id
+...
+<v-container>
+<v-row>
+<v-col cols="12">
+<h1>{{ id }}</h1>
+<v-card class="mt-5">
+
+...
+
+
+ 
+
+
+
+В адресной строке http://localhost:8080/ad/2
+
+
+И над карточкой детальной информации об объявлении - 2
+
+Удаляем проверочный тег
+
+<h1>{{ id }}</h1>
+
+Теперь в store добавим getter который по id вернет объявление
+
+adById(state) {
+	return id => {
+	return state.ads.find(ad => ad.id == id)
+	}
+}
+ На экране детального просмотра объявлений сделаем  computed  свойство ad
+
+export default {
+	props: ['id'],
+	computed: {
+		ad() {
+		const id = this.id
+		return this.$store.getters.adById(id)
+		}
+	}
+} 
+
+Объявление по id получено и  остается просто вывести даныые - картинку, загаловок и описание.
+
+<v-card class="mt-5">
+	<v-img
+	height="300px"
+	:src="ad.src"
+	></v-img>
+	<v-card-text>
+	<h1 class="text--primary mb-3">{{ ad.title }}</h1>
+	<p>{{ ad.desc }}</p>
+	</v-card-text>
+	<v-card-actions>
+	<v-spacer></v-spacer>
+	<v-btn text class="warning">Edit</v-btn>
+	<v-btn class="success">Buy</v-btn>
+	</v-card-actions>	
+</v-card>
+
+Полный листинг AdView.vue
+
+<template>
+<v-container>
+<v-row>
+<v-col cols="12">
+<v-card class="mt-5">
+<v-img
+height="400px"
+:src="ad.src"
+cover
+></v-img>
+<v-card-text>
+<h1 class="text--primary mb-3">{{ ad.title }}</h1>
+<p>
+{{ ad.desc}}
+</p>
+</v-card-text>
+<v-card-actions>
+<v-spacer></v-spacer>
+<v-btn class="warning" color="orange">Edit</v-btn>
+<v-btn class="success" color="green">Buy</v-btn>
+</v-card-actions>
+</v-card>
+</v-col>
+</v-row>
+</v-container>
+</template>
+
+
+
+<script>
+export default {
+data() {
+return {};
+},
+props: ['id'],
+computed: {
+ad() {
+const id = this.id
+return this.$store.getters.adById(id)
+}
+}
+};
+</script>
+
+11. Создание объявления
+11.1.  Подготовка данных объявления
+Перейдем в компонент NewAdView.vue - это форма создания объявления. На текущем этапе разработке функциональность загрузки файла еще не создана. Поэтому для картинки будем использовать тестовый адрес.
+
+Для этого в метод creatAd добавим статическую картинку
+
+createAd(){
+if (this.$refs.form.validate()){
+		const ad = {
+		title: this.title,
+		desc: this.description,
+		promo: this.promo,
+		src: "https://cdn.vuetifyjs.com/images/cards/cooking.png"
+		}
+		console.log(ad)
+	}
+}
+
+11.2.  Создание  action и mutation «createAd»
+
+Для добавления нового объявления с экрана NewAd.vue нужно отправить (distapch)  action - action по названию передает в store так называемый  payload, то есть полезную игформацию. В нашем случае payload это новое объявление
+
+actions: {
+createAd({commit},payload){
+	payload.id = Math.random()
+		commit('createAd', payload)
+	}
+},
+
+В коде  createAd добавляем уникальный идентификатор как Math.random(), в дальнейшем за уникальный идентификатов будет отвечать база данных. Блок mutation служет для преобразования state. Вызов метода из mutation осуществляет commit.
+
+
+mutations: {
+	createAd(state, payload){
+		state.ads.push(payload)
+	}
+},
+
+ В методах mutation  к массиву ads добавляется новое объявление
+
+Итак
+1) Action вызывается методом distapch
+2) Mutation вызывается методом commit
+Полный листинг  ads.js (папка store)
+
+export default {
+	state: {
+		ads:[
+			{
+				title:"First",
+				desc:"First Desc",
+				promo: true,
+				src: "https://cdn.vuetifyjs.com/images/carousel/squirrel.jpg",
+				id:"1"
+			},
+			{
+				title:"Second",
+				desc:"Second Desc",
+				promo: true,
+				src: "https://cdn.vuetifyjs.com/images/carousel/sky.jpg",
+				id:"2"
+			},
+			{
+				title:"Third",
+				desc:"Thitd Desc",
+				promo: true,
+				src: "https://cdn.vuetifyjs.com/images/carousel/bird.jpg",
+				id:"3"
+			},
+			{
+				title:"Fouth",
+				desc:"Fouth Desc",
+				promo: true,
+				src: "https://cdn.vuetifyjs.com/images/carousel/planet.jpg",
+				id:"4"
+			}
+
+			]
+	},
+	mutations: {
+		createAd(state, payload){
+			state.ads.push(payload)
+		}
+	},
+	actions: {
+		createAd({commit},payload){
+			payload.id = Math.random()
+			commit('createAd', payload)
+		}
+	},
+	getters: {
+		ads(state) {
+			return state.ads
+		},
+		promoAds(state) {
+			return state.ads.filter(ad => {
+				return ad.promo
+			})
+		},
+		myAds(state) {
+			return state.ads
+		},
+		adById(state) {
+			return id => {
+				return state.ads.find(ad => ad.id == id)
+			}
+		}
+
+	}
+}
+
+
+11.3.  Отправка нового объявления
+
+Последний шаг создания объявления это отправка (dispatch) нового объявления. Для этого переходим на экран  NewAdView.vue и добавим отправку “createAd” action.
+
+createAd(){
+	if (this.$refs.form.validate()){
+		const ad = {
+			title: this.title,
+			desc: this.description,
+			promo: this.promo,
+			src: "https://cdn.vuetifyjs.com/images/cards/cooking.png"
+		}
+	this.$store.dispatch("createAd", ad)
+}
+}
+
+Нажимаем на кнопку Create Ad и переходим на главную страницу.
+
+
+
+
+
+
+
+
+
+
+Полный листинг NewAdView.vue
+
+<template> 
+	<v-container>
+		<v-row>
+<v-col cols="8" offset="2">
+
+				<h1 class="text--secondary mb-3 mt-3">Create Ad</h1>
+				<v-form v-model="valid" ref="form" validation>
+					<v-text-field
+					name="title" 
+					label="Ad Title" 
+					type="text" 
+					v-model="title"
+					:rules="[ v => !!v || 'Title is required']" 
+					>
+					</v-text-field>
+					<v-textarea  
+					name="description" 
+					label="Ad Description" 
+					type="text" 
+					v-model="description"
+					:rules="[ v => !!v || 'Description is required']"
+					class="mb-3" 
+					></v-textarea>
+					</v-form> 
+					<v-layout  row> 
+							<v-flex xs12>
+							<v-btn 
+							class="mt-3"
+							color="warning">
+								Upload
+								<v-icon right dark>mdi-cloud-upload</v-icon>
+							</v-btn>
+							</v-flex>
+					</v-layout> 
+					<v-layout row> 
+							<v-flex xs12>
+								<img src="https://cdn.vuetifyjs.com/images/carousel/squirrel.jpg" height="150" class="mt-3">
+							</v-flex>
+					</v-layout>
+					<v-layout row> 
+							<v-flex xs12>
+								<v-switch
+      								v-model="promo"
+      								label="Ad to Promo?"
+    							></v-switch>
+							</v-flex>
+					</v-layout> 
+					<v-layout row> 
+							<v-flex xs12>
+								<v-spacer></v-spacer>
+								<v-btn 
+								color="success"
+								@click="createAd" 
+								>Create Ad</v-btn>
+							</v-flex>
+					</v-layout>   
+			</v-flex>
+		</v-layout>
+	</v-container>
+</template>
+<script>
+export default {
+	data () { 
+		return {
+			valid: false,
+			title: "",
+			description: "",
+			promo: false
+		} 	
+	},
+	methods: {
+		createAd(){
+			if (this.$refs.form.validate()){
+			const ad = {
+				title: this.title,
+				desc: this.description,
+				promo: this.promo,
+				src: "https://cdn.vuetifyjs.com/images/cards/cooking.png"
+			}
+			this.$store.dispatch("createAd", ad)
+			}
+		}
+	}
+} 
+</script>
+
+12. Регистрация
+12.1.  Создание в store модуля user
+
+Создаем новый  store модуль user
+Для этого в папке store создаем файл user.js со стандартной структурой
+
+export default {
+	state: {},
+	mutations: {},
+	actions: {},
+	getters: {}
+}
+
+Подключим модуль user в главном файле папке  store (index.js)
+
+import { createStore } from 'vuex'
+import ads from './ads'
+import user from './user'
+
+
+const store = createStore({
+modules:{
+ads, user
+}
+})
+
+
+export default store
+
+
+В файле user.js заполним state и создадим геттер для получения пользователя из store
+
+export default {
+	state: {
+     user: null
+},
+	mutations: {},
+	actions: {},
+	getters: {
+     user(state) {
+            	return state.user
+	}
+}
+}
+
+12.2.  Создание action  и  mutation  для регистрации пользователя
+
+
+Для работы с пользователем объявим класс  User.
+
+class User {
+constructor(id, email, password) {
+this.id = id
+this.email = email
+this.password = password
+}
+}
+
+После чего   создадим action и mutation для регистрации пользователя
+
+mutations: {
+setUser(state,payload) {
+console.log(payload)
+state.user = payload
+}
+},
+actions: {
+registerUser({commit},{email, password}){
+//Здесь запрос на сервер для регистрации
+commit('setUser', new User(1, email, 	password))
+}
+},
+
+12.3.  Отправка action для регистрации пользователя
+Для отправки action “registerUser” перейдем на страницу регистрации и добавим одну стрку в   onSubmit метод.
+
+onSubmit(){
+	if (this.$refs.form.validate()){
+		const user = {
+			email: this.email,
+			password: this.password
+		}
+		this.$store.dispatch('registerUser', user)
+	}
+}
+
+13. Сопровождение запросов
+13.1.  Создание модуля  store для сопровождения запросов
+При создании нового пользователя были сделаны сделующие действия
+
+1) Перешли на форму регистрации
+2) Заполнили поля, нажали на Create Account
+
+ При этом ожидаемое поведение это появление лоудера на время выполнения запроса, получение сообщения об успешности или неуспешности создания аккаунта и переход на другой экрна сайта.
+Для обеспечения сопровождения запросов создадим новый моуль  store.  У нас уже есть два модуля:
+
+1) ads - обслуживание сущности “объявление”
+2) user - обслуживание сущности “пользователь”
+
+Перейдем к созданию третьего модуля  store. Шаги создания нового модуля уже пойдены дважды (для ads и для user):
+
+1) Создание файла в папке store
+2) Создание скелета store
+3) Подключение нового модуля в index.js  в папке store
+
+ Первый шаг. Перейдем в папку store и создадим новый js файл shared.js
+Второй шаг. В файле shared.js создадим скелет  store
+
+export default {
+	state: {},
+	mutations: {},
+	actions: {},
+	getters: {}
+}
+
+Третий шаг. Подключаем новый  модуль в файле index.js
+
+import { createStore } from 'vuex'
+import ads from './ads'
+import user from './user'
+import shared from './shared'
+
+
+const store = createStore({
+modules:{
+ads, user, shared
+}
+})
+
+
+export default store
+13.2.  Создание логики shared для сопровождения запросов
+
+В блоке  state объявим и инициализируем две переменные
+
+state: {
+     loading: false,
+     error: null
+},
+
+Имена переменных описывают функциональность, которую будут контролировать эти переменные. Такой подход в названии переменнных и методов называют самодокументирующимся кодом. Из названия переменных и методов понятна их роль в приложении.
+
+В блоке mutations  добавим три метода
+
+mutations: {
+	setLoading (state, payload) {
+		state.loading = payload
+	},
+	setError (state, payload) {
+		state.error = payload
+	},
+	clearError (state) {
+		state.error = null
+	}
+},
+
+Названия методов описывают способы сопровождения запросов.
+В блоке actions создадим  методы вызова соответствующий мутаций
+
+actions: {
+	setLoading ({commit}, payload) {
+		commit('setLoading', payload)
+	},
+	setError ({commit}, payload) {
+		commit('setError', payload)
+	},
+	clearError ({commit}) {
+		commit('clearError')
+	}
+},
+
+И наконец добавим геттеры. При двух переменных структура геттеров очевидна - геттеры должны обеспечить возможность в любой точке приложения получить значения переменных loading и error
+
+getters: {
+	loading (state) {
+		 return state.loading
+	},
+	error (state) {
+		return state.error
+	}
+}
+
+Полный листинг файла shared.js
+
+
+
+
+export default {
+	state: {
+		loading: false,
+		error: null
+	},
+	mutations: {
+		setLoading (state, payload) {
+			state.loading = payload
+		},
+		setError (state, payload) {
+			state.error = payload
+		},
+		clearError (state) {
+			state.error = null
+		}
+	},
+	actions: {
+		setLoading ({commit}, payload) {
+			commit('setLoading', payload)
+		},
+		setError ({commit}, payload) {
+			commit('setError', payload)
+		},
+		clearError ({commit}) {
+			commit('clearError')
+		}
+	},
+	getters: {
+		 loading (state) {
+		 	return state.loading
+		 },
+		 error (state) {
+		 	return state.error
+		 }
+	}
+}
+
+13.3.  Рефакторинг action «registerUser»
+Подключим сопровождение запроса к action “registerUser”
+
+registerUser({commit},{email, password}){
+	commit('clearError')
+	commit('setLoading', true)
+	fb.auth().createUserWithEmailAndPassword(email,password).then(response => {
+		commit('setUser', new User(response.user.uid))
+		commit('setLoading', false)
+	}).catch( error => {
+		commit('setLoading', false)
+		commit('setError', error.message)
+throw error
+	})
+}
+
+commit('clearError')	Перед выполнением запроса очищаем переменную error (то есть ошибку)
+commit('setLoading', true)	Запускаем лоудер, фактически выставляем значение переменной loading  true, при этом по всему приложению обновится значение этой переменой. Запустить лоудер по значению переменной loading это   ответственность UI и это еще будет сделано
+commit('setLoading', false) 	И после успешного запроса и после возвращения ошибки лоудер нужно остановить
+.catch( error => {
+		commit('setLoading', false)
+		commit('setError', error.message)
+	})	Обработка ошибки запроса
+commit('setError', error.message)	В случае ошибки запроса информацию об ошибке передаем в переменную error, при этом по всему приложению обновится значение переменной error. Отобразить сообщение об ошибке по значению переменной error это   ответственность UI и это еще будет сделано
+
+13.4.  Подключение лоудера на экране регистрации
+
+Получим на экране Registration.vue значение переменной loading используя  подготовленный в shared.js геттер.
+
+computed: {
+	loading() {
+		return this.$store.getters.loading
+	}
+},
+methods: {
+
+На кнопке Create Account добавим зависимость от вычисляемой переменной loading
+
+<v-btn 
+	color="primary"
+	@click="onSubmit"
+	:loading="loading"
+	:disabled="!valid || loading"	>
+	Create Account
+</v-btn>
+
+:loading="loading"	Если атрибут loading равен true, на кнопке крутится загрузочный лоудер
+:disabled="!valid || loading"	>	Кнопка  Create Account disabled если форма не удовлетворяет условиям валидации или происходит загрузка
+
+
+13.5.  Редирект после успешного создания пользователя
+
+Добавим пару async/await логику имитации запроса
+
+async registerUser({commit},{email, password}) {
+commit('clearError')
+commit('setLoading', true)
+//Здесь выполняется запрос на сервер
+let isRequestOk = false
+let promise = new Promise(function(resolve) {
+setTimeout(() => resolve('Done')
+, 3000);
+});
+
+
+if (isRequestOk) {
+await promise.then(()=> {
+commit('setUser', new User(1, email, password))
+commit('setLoading', false)
+})
+} else {
+await promise.then(()=> {
+commit('setLoading', false)
+commit('setError', 'Ошибка регистрации')
+throw 'Упс... Ошибка регистрации'
+})
+}
+
+
+В методе onSubmit на экране регистрации добавим получение успешного ответа и сообщения об ошибке.
+
+onSubmit(){
+	if (this.$refs.form.validate()){
+	const user = {
+		email: this.email,
+		password: this.password
+	}
+	this.$store.dispatch('registerUser', user)
+	.then(() => {
+		this.$router.push("/")
+	})
+	.catch((err) => {
+		console.log(err.message)
+	})
+}
+
+14. ЛОГИН
+14.1.  Создание «loginUser» action
+В store user.js аналогично “registerUser” создадим “loginUser”. Для этого скопируем action “registerUser” и поправим название метода
+
+async loginUser({commit},{email, password}) {
+commit('clearError')
+commit('setLoading', true)
+//Здесь выполняется запрос на сервер
+let isRequestOk = false
+let promise = new Promise(function(resolve) {
+setTimeout(() => resolve('Done')
+, 3000);
+});
+
+
+if (isRequestOk) {
+await promise.then(()=> {
+commit('setUser', new User(1, email, password))
+commit('setLoading', false)
+})
+} else {
+await promise.then(()=> {
+commit('setLoading', false)
+commit('setError', 'Ошибка логина или пароля')
+throw 'Упс... Ошибка логина или пароля'
+})
+}
+}
+
+14.2.  Отправка «loginUser» action с экрана логина
+Скопируем отправку action со страницы регистрации и изменим “registerUser” на “loginUser”. Получим.
+
+onSubmit(){
+	if (this.$refs.form.validate()){
+		const user = {
+			email: this.email,
+			password: this.password
+		}
+		this.$store.dispatch('loginUser', user)
+		.then(() => {
+			this.$router.push("/")
+		})
+		.catch((err) => {
+			console.log(err.message)
+		})
+	}
+}
+
+Проверяем работу имитации запроса как на странице регистрации.
+
+
+14.3.  Подключение лоудера на экране логина
+
+И снова аналогично экрану регистрации сделаем подключение лоудера.
+Создание computed свойства loading и получение его значение из store при помощи геттера
+
+computed: {
+	loading() {
+		return this.$store.getters.loading
+	}
+},
+
+Настройка кнопки логина.
+
+<v-btn 
+color="primary"
+@click="onSubmit"
+:loading="loading"
+:disabled="!valid || loading">
+	Login
+</v-btn>
+
+14.4.  Верстка снекбара и логика отображения ошибок
+
+
+Снекбар это всплывающее окошко, верстку <v-snackbar> можно найти на ресурсе   vuetify.  Снекбар прикручивается к верске лейаута, то есть в App.vue. Расположим снекбар под блоком <main>.
+...
+</v-main>
+  <v-snackbar
+v-model="error"
+multi-line
+:timeout="2000"
+color="primary"
+>
+{{ error }}
+<template v-slot:actions>
+<v-btn
+variant="text"
+@click="closeError"
+>
+Close
+</v-btn>
+</template>
+</v-snackbar>
+</v-app>
+...
+
+Добавляем вычисляемую переменную error 
+computed: {
+    error () {
+      return this.$store.getters.error
+   }
+},
+
+Добавляем клик по кнопке Close 
+
+methods: {
+    closeError () {
+      this.$store.dispatch('clearError')
+    }
+ }
+
+
+
+
+15. ПОДДЕРЖКА СЕССИИ ПОЛЬЗОВАТЕЛЯ
+15.1.  Создание getter isUserLoggedIn
+
+Для контроля залогинен пользователь или нет в store user.js создадим новый getter
+
+isUserLoggedIn (state) {
+	return state.user !== null
+}
+15.2.  Управление пунктами меню для залогиненного или незалогиненного пользователя
+Навинация сайта расположена в компоненте App.vue. Создадим computed свойство isUserLoggedIn и, на основании значения этого свойства, будем формировать меню для залогиненного и незалогиненного пользователя.
+
+isUserLoggedIn () {
+      return this.$store.getters.isUserLoggedIn
+},
+
+Вспомним как организовано навигационное меню (в хедере и в дровере). Оба меню формируются по одной и той же переменной links
+
+data() {
+return {
+drawer: false,
+links: [
+{title:"Login", icon:"mdi-lock", url:"/login"},
+{title:"Registration",icon:"mdi-face",url:"/registration"},
+{title:"Orders",icon:"mdi-bookmark-multiple-outline", url:"/orders"},
+{title:"New ad", icon:"mdi-note-plus-outline", url:"/new"},
+{title:"My ads", icon:"mdi-view-list-outline", url:"/list"}
+]
+}
+
+
+Создадим computed свойство links. После создания computed свойства links старую переменную из блока data следует удалить.
+
+links(){
+if (this.isUserLoggedIn) {
+return [
+{title:"Orders",icon:"mdi-bookmark-multiple-outline", url:"/orders"},
+{title:"New ad", icon:"mdi-note-plus-outline", url:"/new"},
+{title:"My ads", icon:"mdi-view-list-outline", url:"/list"}
+]
+} else {
+return [
+{title:"Login", icon:"mdi-lock", url:"/login"},
+{title:"Registration",icon:"mdi-face",url:"/registration"},
+]
+}
+}
+
+Если пользователь залогинен, то пользователю будут доступны пункты меню -  Orders, New ad, My ads. Если пользователь не залогинен, то доступны будут экраны - Login, Registration.
+
+Теперь переменную links из блока data можно удалить.
+При переходе на сайт в навигации доступны две ссылки - Login, Registration. После логина - Orders, New ad, My ads.
+
+15.3.  Logout
+Добавим кнопку Logout  в верхнее меню
+
+<v-toolbar-items class="hidden-sm-and-down">
+<v-btn
+v-for="link in links"
+:key="link.title"
+:to="link.url"
+>
+<v-icon
+start
+:icon="link.icon"
+></v-icon>
+{{ link.title }}
+</v-btn>
+<v-btn @click="onLogout">
+<v-icon
+start
+icon="mdi-exit-to-app"
+></v-icon>
+Logout
+</v-btn>
+</v-toolbar-items>
+
+ В компоненте App.vue доступена переменная isUserLoggedIn, добавим значание этой переменной в качествек условия видимости в дерективу v-if
+
+<v-btn
+@click="onLogout"
+v-if="isUserLoggedIn">
+<v-icon
+start
+icon="mdi-exit-to-app"
+></v-icon>
+Logout
+</v-btn>
+
+И в дровер
+
+<v-list-item
+@click="onLogout"
+v-if="isUserLoggedIn"
+>
+<template v-slot:prepend>
+<v-icon icon="mdi-exit-to-app"></v-icon>
+</template>
+<v-list-item-title>Logout</v-list-item-title>
+</v-list-item>
+
+Следующим шагом в блок методов добавим обработчик клика onLogout
+
+methods: {
+closeError () {
+this.$store.dispatch('clearError')
+},
+onLogout () {
+this.$store.dispatch('logoutUser')
+this.$router.push("/")
+}
+},
+
+
+Action logoutUser который отправляется еще не задан. Перейдем в store user.js и создадим action.
+
+logoutUser({commit}) {
+commit('setUser', null)
+}
+
+Функциональность Logout реализована.
+
+15.4.  Защита роутера
+
+Все ссылки приложения открываются вне зависимости от того залогинен пользователь или незалогиненный. Поставим задачу -  защитить страницы авторизированного пользователя. Создадим в папке router файл auth-guard.js.
+
+
+Листинг файла auth_guard.js
+
+import store from '../store'
+
+export default function(to,from,next) {
+   if (store.getters.user) {
+   	next()
+   } else {
+   	next('/login?loginError=true')
+   }
+}
+
+Это функция, которая реализует следующую проверку - если пользователь залогиненный, то вход на запрашиваемую страницу разрешаем -  next().
+Если же пользователь незалогиненный, то пользователя перебрасываем на страницу логина с query параметром loginError = true.
+Следующим шагом подключаем auth_guard.js в файл index.js
+
+import { createRouter, createWebHistory } from 'vue-router'
+import AuthGuard from './auth_guard'
+...
+const routes = [
+...
+{
+path:"/list",
+name:"list",
+component: AdListView,
+beforeEnter: AuthGuard
+},
+{
+path:"/new",
+name:"newAd",
+component: NewAdView,
+beforeEnter: AuthGuard
+},
+...
+{
+path: "/orders",
+name: "orders",
+component: OrdersView,
+beforeEnter: AuthGuard
+}
+]
+
+const router = createRouter({
+history: createWebHistory(process.env.BASE_URL),
+routes
+})
+
+export default router
+
+Теперь при попытке зайти на закрытые экраны происходит релирект на строницу логина.
+
+16. РЕФАКТОРИНГ СОЗДАНИЯ ОБЪЯВЛЕНИЯ
+16.1.  Добавление userId в сущность объявления
+В store объявлений добавим поле userId - поле автора объявления. 
+Было:
+
+{
+title:"First",
+desc:"First Desc",
+promo: true,
+src: "https://cdn.vuetifyjs.com/images/carousel/squirrel.jpg",
+id:"1"
+},
+
+После добавления:
+
+{
+title:"First",
+desc:"First Desc",
+promo: true,
+src: "https://cdn.vuetifyjs.com/images/carousel/squirrel.jpg",
+id:"1",
+userId: "1"
+},
+
+16.2.  Рефакторинг метода createAd
+
+В методе createAd сделаем две правки.
+1) При создании объявления добавим userId залогиненного пользователя.
+createAd({commit, getters},payload){
+payload.id = Math.random()
+payload.userId = getters.user != null ? getters.user.id : '1'
+...
+
+2) Добавим имитацию запроса на сервер.
+
+async createAd({commit, getters},payload){
+payload.id = Math.random()
+payload.userId = getters.user != null ? getters.user.id : '1'
+commit('clearError')
+commit('setLoading', true)
+//Заглушка запроса
+let isRequestOk = true
+let promise = new Promise(function(resolve) {
+setTimeout(() => resolve('Done')
+, 3000);
+});
+if (isRequestOk) {
+await promise.then(()=> {
+commit('createAd', payload)
+commit('setLoading', false)
+})
+} else {
+await promise.then(()=> {
+commit('setLoading', false)
+commit('setError', 'Ошибка создания объявления')
+throw 'Упс... Ошибка создания объявления'
+})
+}
+}
+
+
+16.3.  Подключение лоудера на экране создания объявления
+Аналогично экрану логина и регистрации подключим лоудер.
+Добавим computed свойство.
+
+computed: {
+loading() {
+		return this.$store.getters.loading
+	}
+},
+
+Аналогично экрану логина и регистрации подключим переменную loading  к кнопке 
+
+<v-btn
+color="success"
+@click="createAd"
+:loading="loading"
+:disabled:="!valid || loading"
+>Create Ad</v-btn>
+
+Можно проверить лоудер и отображене ошибки создания объявления.
+
+16.4.  Логика отображений объявлений пользователя
+В getters store перепишем метод получения объявлений пользователя.
+Было:
+
+myAds(state) {
+return state.ads
+},
+
+После учета userId получим:
+
+myAds(state, getters) {
+return state.ads.filter(ad => {
+return ad.userId == getters.user.id
+})
+},
+
+На экране списка объявлений пользователя добавим computed свойство получения объявлений.
+
+computed: {
+ads(){
+return this.$store.getters.myAds
+}
+}
+
+Данные из блока data нужно удалить. Теперь на экране объявлений пользователя отображаются только объявления залогиненного пользователя.
+
+16.5.  Логика отображений объявлений пользователя
+
+И последний шаг создания объявления это редирект в случае успешного ответа и сообщение об ошибке при неудаче создания нового объявления.
+
+createAd() {
+if (this.$refs.form.validate()) {
+const ad = {
+title: this.title,
+desc: this.description,
+promo: this.promo,
+src: "https://cdn.vuetifyjs.com/images/cards/cooking.png"
+};
+this.$store.dispatch("createAd", ad)
+.then(() => {
+this.$router.push("/list")
+})
+.catch((err) => {
+console.log(err)
+})
+}
+},
+
+17. РЕДАКТИРОВАНИЕ ОБЪЯВЛЕНИЯ
+17.1.  Верстка диалогового окна
+На детальном просмотре объявления (AdView.vue) есть кнопка Edit. По нажатию на эту кнопку сделаем открытие диалогового окна.
+Создадим новый файл EditAdModal.vue в корне папке views/Ads:
+
+<template>
+</template>
+<script>
+</script>
+
+
+Сформируем главные блоки шаблона модального окна.
+
+<template>
+<v-dialog
+v-model="modal"
+width="400px">
+<template v-slot:activator="{ props }">
+<v-btn
+v-bind="props"
+color="warning">
+Edit</v-btn></template>
+<v-card class="pa-3">
+</v-card>
+</v-dialog>
+</template>
+
+Верстка v-card будет состоять из трех одинаковых блоков.
+
+<v-row justify="center">
+<v-col cols="12">
+
+</v-col>
+</v-row>
+
+Верстка v-card:
+
+<v-card class="pa-3">
+<v-row justify="center">
+<v-col cols="12">
+
+</v-col>
+</v-row>
+
+<v-row justify="center">
+<v-col cols="12">
+
+</v-col>
+</v-row>
+
+<v-row justify="center">
+<v-col cols="12">
+
+</v-col>
+</v-row>
+</v-card>
+
+В блоках будут соответственно title, text и actions
+        
+<template>
+<v-dialog
+v-model="modal"
+width="400px">
+<template v-slot:activator="{ props }">
+<v-btn
+v-bind="props"
+color="warning">
+Edit</v-btn></template>
+<v-card class="pa-3">
+<v-row justify="center">
+<v-col cols="12">
+<v-card-title>
+<h1 class="text--primary">Edit Ad</h1>
+</v-card-title>
+</v-col>
+</v-row>
+
+<v-row justify="center">
+<v-col cols="12">
+<v-card-text>
+Lorem ipsum.
+</v-card-text>
+</v-col>
+</v-row>
+
+<v-row justify="center">
+<v-col cols="12">
+<v-card-actions>
+<v-spacer></v-spacer>
+<v-btn>Cancel</v-btn>
+<v-btn color="success">Save</v-btn>
+</v-card-actions>
+</v-col>
+</v-row>
+</v-card>
+</v-dialog>
+</template>
+
+<script>
+export default {
+data() {
+return {
+modal: false
+}
+}
+}
+</script>
+
+17.2.  Подключение диалогового окна
+Диалоговое окно будем подключать на экране детального просмотра локально. Для этого подключим код компонента и добавим локальный компонент.
+
+<script>
+import EditAdModal from '../EditAdModal'
+export default {
+	props: ['id'],
+	computed: {
+		ad() {
+		const id = this.id
+		return this.$store.getters.adById(id)
+		}
+	},
+	components: {
+		'modal-dialog': EditAdModal
+	}
+} 
+</script>
+
+Вместо кнопки Edit поместим компонент модального окна.
+
+<v-card-actions>
+	<v-spacer></v-spacer>
+	<modal-dialog></modal-dialog>
+	<v-btn class="success">Buy</v-btn>
+</v-card-actions>	
+
+17.3.  Верстка полей редактирования
+Скопируем два поля из формы создания объявления. И поместим в <v-card-text>
+
+<v-card-text>
+<v-text-field
+name="title"
+label="Title"
+type="text"
+v-model="editedTitle"
+>
+</v-text-field>
+<v-textarea
+name="desc"
+label="Description"
+type="text"
+v-model="editedDesc"
+class="mb-3"
+></v-textarea>
+</v-card-text>
+
+
+
+
+
+Объявим и проинициализируем пустыми строчками переменные editedTitle и editedDesc.
+
+<script>
+	export default {
+		data() {
+			return {
+				modal: false,
+				editedTitle: "",
+				editedDesc: ""
+			}
+		}
+	}	
+</script>
+
+
+17.4.  Логика редактирования
+Подключим данные к верстке. В props передадим целиком объявление - ad. Для этого добавляем в скрипты props и на компонент делаем bind.
+В модальном окне EditAdModal.vue
+
+export default {
+	props: ['ad'],
+	data() {
+...
+
+На экране AdView.vue:
+
+<modal-dialog :ad="ad"></modal-dialog>
+
+По объявлению иницализируем значения переменных editedTitle и editedDesc.
+
+data() {
+	return {
+		modal: false,
+		editedTitle: this.ad.title,
+		editedDesc: this.ad.desc
+	}
+},
+
+На кнопки Cancel и Save добавим обработку клика.
+
+<v-card-actions>
+   <v-spacer></v-spacer>
+   <v-btn @click="onCancel">Cancel</v-btn>
+   <v-btn color="success" @click="onSave">Save</v-btn>
+</v-card-actions>
+ 
+Следующим шагом реализуем методы onCancel и onSave.
+
+methods: {
+	onCancel (){
+	this.editedTitle = this.ad.title
+	this.editedDesc = this.ad.desc
+	this.modal = false
+	},
+	onSave (){
+	if (this.editedTitle !== '' && this.editedDesc !== '') {
+	this.$store.dispatch('updateAd', {
+			title: this.editedTitle,
+			desc: this.editedDesc,
+			id: this.ad.id
+		})
+	this.modal = false
+	}
+	}
+} 
+
+В методе onCancel переменная model устанавливается как  false. Это действие закрывает модельное окно.
+В методе onSave делаем валидацию полей - сохранение новых значений станет возможным если в поля заголовка и описания не пусты.
+Для редактирования объявления отправляем action ’updateAd’. Этого action еще нет, его предстоить создать в  store ads.  
+
+17.5.  Создание  action updateAd.
+В store ads создаем  action по уже хорошо знакомому шаблону.
+
+async updateAd ({commit},{title,desc,id}) {
+commit('clearError')
+commit('setLoading', true)
+//Заглушка запроса
+let isRequestOk = true
+let promise = new Promise(function(resolve) {
+resolve('Done')
+});
+if (isRequestOk) {
+await promise.then(()=> {
+commit('updateAd',{ title, desc, id})
+commit('setLoading', false)
+})
+} else {
+await promise.then(()=> {
+commit('setLoading', false)
+commit('setError', 'Ошибка редактирования объявления')
+throw 'Упс... Ошибка редактирования объявления'
+})
+}
+}
+
+В action updateAd вызывается мутация updateAd для замены title и desc в переменной ads из state. Эта мутация еще не создана. Добавим мутацию updateAd в блок мутаций.
+
+mutations: {
+		createAd(state, payload){
+			state.ads.push(payload)
+		},
+	    loadAds (state, payload) {
+	      state.ads = payload
+	    },
+	    updateAd (state, {title, desc, id}) {
+	    	const ad = state.ads.find(a => {
+	    		return a.id === id
+	    	})
+	    	ad.title = title
+	    	ad.desc = desc
+	    }
+	},
+
+17.6.   Управление кнопкой Edit.
+Возможнось редактировать объявление должна быть доступна только для объявлений залогиненного пользователя. Создадим вычисляемую переменную isOwner
+
+isOwner () {
+	return this.ad.ownerId === 		this.$store.getters.user.id
+}
+
+Добавим к компоненту модального окна дерективу v-if
+
+<v-card-actions>
+	<v-spacer></v-spacer>
+	<modal-dialog :ad="ad" v-if="isOwner"></modal-dialog>
+	<v-btn class="success">Buy</v-btn>
+</v-card-actions>	
+
+18. МОДАЛЬНОЕ ОКНО ПОКУПКИ
+18.1.  Создание и подключение компонента BuyAdModel.
+Для компонента BuyAdModal создадим новую папку Shared во views. Название подчеркивает, что компоненты этой папки будут использоваться на разных экранах и будут подключены глобально.
+Итак в папке views создаем папку Shared, в папке Shared создаем файл BuyAdModal.vue. 
+Возьмем заготовку из главы про  EditAdModal.vue.
+
+<template>
+<v-dialog
+v-model="modal"
+width="400px">
+<template v-slot:activator="{ props }">
+<v-btn
+v-bind="props"
+color="warning">
+Buy</v-btn></template>
+<v-card class="pa-3">
+<v-row justify="center">
+<v-col cols="12">
+<v-card-title>
+<h1 class="text--primary">Buy It</h1>
+</v-card-title>
+</v-col>
+</v-row>
+
+<v-row justify="center">
+<v-col cols="12">
+<v-card-text>
+Lorem ipsum.
+</v-card-text>
+</v-col>
+</v-row>
+
+<v-row justify="center">
+<v-col cols="12">
+<v-card-actions>
+<v-spacer></v-spacer>
+<v-btn>Cancel</v-btn>
+<v-btn color="success">Buy It</v-btn>
+</v-card-actions>
+</v-col>
+</v-row>
+</v-card>
+</v-dialog>
+</template>
+
+<script>
+export default {
+data() {
+return {
+modal: false
+}
+}
+}
+</script>
+
+Подключим новое модальное окно глобально в файле main.js.
+
+import { createApp } from 'vue'
+import App from './App.vue'
+import vuetify from './plugins/vuetify'
+import { loadFonts } from './plugins/webfontloader'
+import router from './router'
+import store from './store'
+import BuyAdModal from './views/Shared/BuyAdModel'
+
+loadFonts()
+
+createApp(App)
+.use(router)
+.use(store)
+.use(vuetify)
+.component("buy-ad-modal",BuyAdModal)
+.mount('#app')
+
+После такого подключения компонент можно использовать на любом экране. Кнопка Buy есть на двух экранах - на главном экране в grid и на экране детального просмотра объявлений. На обоих экранах кнопку Buy заменим на новый компонент модального окна покупки.
+ 
+На экране Home.vue.
+
+<v-card-actions>
+<v-spacer></v-spacer>
+<v-btn :to="'/ad/' + ad.id">Open</v-btn>
+<buy-ad-modal></buy-ad-modal>
+</v-card-actions>
+
+На экране AdView.vue.
+
+<v-card-actions>
+<v-spacer></v-spacer>
+<modal-dialog :ad="ad" v-if="isOwner"></modal-dialog>
+<buy-ad-modal></buy-ad-modal>
+</v-card-actions>
+
+
+Модальное окно открывается на обоих экранах и можно переходить к ихменениям в файле BuyAdModal.vue
+
+В модальное окно сразу передадим объявление, аналогично модальному окну редактирования.
+
+В файле BuyAdModal.vue.
+
+<script>
+export default {
+props: ['ad'],
+data() {
+return {
+modal: false
+}
+}
+}
+</script>
+
+После этого на экранах Home.vue и AdView.vue передадим объявление.
+На экране Home.vue.
+<buy-ad-modal :ad="ad"></buy-ad-modal>
+
+На экране AdView.vue.		
+
+<buy-ad-modal :ad="ad"></buy-ad-modal>
+
+18.2.  Верстка компонента BuyModel.
+Модифицируем существующую верстку.
+
+Поправим заголовок:
+
+<v-card-title>
+<h1 class="text--primary">Do you wan't to buy it?</h1>
+</v-card-title>
+
+В <v-card-text> добавим два поля ввода.
+
+<v-card-text>
+<v-text-field
+name="name"
+label="Your name"
+type="text"
+v-model="name"
+>
+</v-text-field>
+<v-text-field
+name="phone"
+label="Your phone"
+type="text"
+v-model="phone"
+>
+</v-text-field>
+</v-card-text>
+
+
+
+
+Название кнопки Buy It изменим на Buy It!. А Cancel  заменим на Close.
+
+Переменные name и phone инициализируем:
+
+<script>
+export default {
+props: ['ad'],
+data() {
+return {
+modal: false,
+name: '',
+phone: ''
+}
+}
+}
+</script>
+
+ 
+
+
+
+
+
+
+
+
+
+18.3.  Логика компонента BuyAdModel.
+
+На кнопки добавляем обработчики событий
+
+<v-card-actions>
+<v-spacer></v-spacer>
+<v-btn @click="onClose">Close</v-btn>
+<v-btn @click="onSave" color="success">Buy It!</v-btn>
+</v-card-actions>
+
+В блоке скрипта добавляем сами методы onClose и onSave.
+
+methods: {
+onClose (){
+this.name = ""
+this.phone = ""
+this.modal = false
+},
+onSave (){
+if (this.name !== '' && this.phone !== '') {
+this.$store.dispatch('createOrder', {
+})
+this.modal = false
+}
+}
+}
+
+
+Определим поля для сущности Заказ (Order). На экране OrdersView.vue мы использовали тестовые данные следующей структуры
+
+{
+	id:"123",
+	name:"Kostya",
+	phone:"+7(978)000-00-05",
+	adId:"1",
+	done:true
+}
+
+Добавим еще userId и при этом done не надо передавать и id не надо передавать (так как id заказа формируется при создании заказа в базе данных) и так как при создании order done равно  false.
+
+onSave (){
+	if (this.name !== '' && this.phone !== '') {
+		this.$store.dispatch('createOrder', {
+						name: this.name,
+						phone: this.phone,
+						adId: this.ad.id,
+						userId: this.ad.userId
+					})
+					.finally(() => {
+						this.name = ""
+						this.phone = ""
+						this.modal = false
+					})
+					
+		}
+	}
+
+
+После отработки запроса (не важно успешного или с ошибкой) выполнится finally() - в ней зачищаем данные и закрываем модальное окно.
+
+18.4.  Локальный лоудер для компонента BuyAdModel.
+
+Для блокирования модального окна на время выполненя запроса создания заказа (order) разработаем локальный лоудер. Для этого создадим переменную localLoading и инициализируем ее  false. После нажатия на кнопку создания заказа переменную установим в true и в методе finally останавливаем загрузку - localLoading = false
+
+data() {
+	return {
+		modal: false,
+		name: "",
+		phone: "",
+		localLoading: false
+	}
+},
+
+И в методе onSave запускаем и останавливаем localLoading
+
+onSave (){
+if (this.name !== '' && this.phone !== '') {
+	this.localLoading = true
+	this.$store.dispatch('createOrder', {
+		name: this.name,
+		phone: this.phone,
+		adId: this.ad.id,
+		userId: this.ad.userId
+		})
+		.finally(() => {
+			this.localLoading = false
+			this.name = ""
+			this.phone = ""
+			this.modal = false
+		})			
+	}
+}
+
+Подключим переменную localLoading к UI.
+
+<v-card-actions>
+    <v-spacer></v-spacer>
+    <v-btn text @click="onClose"
+    :disabled="localLoading"
+    >Close</v-btn>
+    <v-btn color="success" @click="onSave"
+      :disabled="localLoading"
+      :loading="localLoading"
+      >Buy it!</v-btn>
+</v-card-actions>         	
+
+18.5.  Создание store заказов.
+Для создания модуля заказов в папке store создадим новый файл orders.js.   Структуру store уже создавали неоднократно (для ads и для user и для shared).
+Листинг файла orders.js
+
+export default {
+	state: {},
+	mutations: {},
+	actions: {},
+	getters: {}
+}
+
+В блоке  state создадим переменную orders и инициализируем ее пустым массивом [].
+
+Подключим новый стейт в index.js.
+
+import { createStore } from 'vuex'
+import ads from './ads'
+import user from './user'
+import shared from './shared'
+import order from './order'
+
+const store = createStore({
+modules:{
+ads, user, shared, order
+}
+})
+
+export default store
+
+При нажатии на кнопку  Buy It1! вызывается action createOrder.  Создадим тестовый запрос для проверки работы локального лоудера
+
+async createOrder({commit},{name, phone, adId, userId}) {
+console.log(name)
+console.log(phone)
+console.log(adId)
+console.log(userId)
+commit('clearError')
+//Заглушка запроса
+let isRequestOk = true
+let promise = new Promise(function(resolve) {
+setTimeout(() => resolve('Done')
+, 3000);
+});
+if (isRequestOk) {
+await promise.then(()=> {
+//Здесь вызовем commit для добавления заказа
+})
+} else {
+await promise.then(()=> {
+commit('setError', 'Ошибка создания заказа')
+throw 'Упс... Ошибка создания заказа'
+})
+}
+}
+
+
+После нажатия на кнопку, через три минуты, метод finally должен отработать и модальное окно закроется.
+
+
+
+19. СОПРОВОЖДЕНИЕ ЗАКАЗОВ
+19.1.  Создание заказа.
+В начале файла order.js добавим  вспомогательный класс.
+
+class Order {
+constructor(name, phone, adId, userId, done = false, id = null) {
+this.name = name
+this.phone = phone
+this.adId = adId
+this.userId = userId
+this.done = done
+this.id = id
+}
+}
+
+В action createOrder создадим экземпляр класса заказа и вызовем одноименную мутацию.
+
+async createOrder({commit},{name, phone, adId, userId}) {
+let payload = new Order(name, phone, adId, userId, false, Math.random())
+commit('clearError')
+//Заглушка запроса
+let isRequestOk = true
+let promise = new Promise(function(resolve) {
+setTimeout(() => resolve('Done')
+, 3000);
+});
+if (isRequestOk) {
+await promise.then(()=> {
+//Здесь вызовем commit для добавления заказа
+commit('createOrder', payload)
+})
+} else {
+await promise.then(()=> {
+commit('setError', 'Ошибка создания заказа')
+throw 'Упс... Ошибка создания заказа'
+})
+}
+}
+
+
+В мутциях добавим метод аналогичный созданию объявления.
+
+mutations: {
+createOrder(state, payload){
+state.orders.push(payload)
+},
+},
+
+
+Перейдем от разработки store к подключению загрузки заказов на экране заказов.
+
+19.2.  Подключение заказов на экране заказов.
+
+Для получения заказов из store создадим getter в блоке getters
+
+getters: {
+orders (state, getters) {
+if (getters.user == null) return []
+return state.orders.filter(order => order.userId == getters.user.id)
+}
+}
+
+
+
+Далее, чтобы получить заказы на экране OrdersView.vue из store создадим вычисляемое совйство orders.
+
+computed: {
+orders(){
+return this.$store.getters.orders
+}
+}
+
+
+Осталось удалить переменную orders в блоке data.
+
+
+
+20. КУРСОВОЙ ПРОЕКТ
+20.1. Ссылки и команды.
+
+https://mfikri.com/en/blog/nodejs-express-mysql-vue
+
+Back
+https://github.com/yulmosk/fullapp_2025_back
+
+Front
+https://github.com/yulmosk/fullapp_2025_front
+
+
+
+Wayback machine
+https://web.archive.org/
+
+
+
+МуSQL команды в терминале
+brew services start mysql - запустить базу данных
+brew services stop mysql - остановить базу данных
+mysql -u root - вход в базу
+mysql>
+mysql>\c - очистить экран
+mysql>exit - выйти из базы
+
+
+●	SHOW DATABASES;
+Эта команда позволяет получить список всех баз данных. Стоит отметить, что консоль покажет вам только те БД, к которым у пользователя есть доступ.
+●	USE database;
+При помощи этой команды вы можете открыть нужную БД. Выберите ее из списка, полученного после использования предыдущей команды, а затем введите команду USE и название интересующей вас базы данных.
+●	SHOW tables;
+Благодаря использованию этой команды MySQL для таблиц, вы сможете посмотреть весь список таблиц выбранной вами БД.
+●	SELECT * FROM table;
+Использование этой команды позволяет посмотреть содержание выбранной вами таблицы.
+●	DROP DATABASE dbname;
+Эту команду необходимо использовать с осторожностью, так как она позволяет удалить выбранную БД. Вместо dbname необходимо ввести имя удаляемой базы данных.
+●	EXIT
+При помощи этой команды завершить сеанс работы с консолью MySQL. И не забывайте после каждой команды ставить знак «;», так как точка с запятой означает окончание ввода команды.
+●	CREATE DATABASE db_name CHARACTER SET utf8 COLLATE utf8_general_ci;
+Эта команда позволит вам создать базу данных с выбранным именем, при этом задается кодировка и другие параметры БД.
+●	GRANT ALL PRIVILEGES ON db_name.* TO ‘user_name’@’localhost’ IDENTIFIED BY ‘user_password’;
+Так вы сможете создавать новых пользователей для выбранной базы данных, при этом созданному пользователю сразу назначаются права, необходимые для работы с базой.
+●	mysqldump –uUSERNAME –pPASSWORD DATABASE > DATABASE.sql;
+При помощи этой команды вы сможете сделать дамп выбранной БД, то есть сохранить резервную копию для экспортирования базы данных.
+●	mysql –uUSERNAME –pPASSWORD DATABASE < DATABASE.sql;
+Используя эту команду, вы сможете залить дамп БД, то есть импортировать базу данных.
+21. ПРОЕКТ RUNDOM MEALS
+21.1. апи.
+
+https://www.youtube.com/watch?v=cfiN8lCA3RM
+
+https://github.com/thecodeholic/vue-meals-app
+
+
+
+https://github.com/public-apis/public-apis
+
+
+
+ 
+
+
+
+
+		
+
+
+
+
+
+
+
+
+
+Формат 60х84 /16. Усл. печ. л.8,0 .Заказ № 005/1014. Тираж 300 экз.
+
+
+
+
+
+
+
